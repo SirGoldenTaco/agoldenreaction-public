@@ -1,0 +1,67 @@
+{
+  "name": "agoldenreaction",
+  "productName": "aGoldenReaction",
+  "version": "1.0.0",
+  "description": "aGoldenReaction: find the perfect reaction GIF or picture with AI search, keep favourites, share to Discord",
+  "author": "SirGoldenTaco",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "ca.sirgoldentaco.agoldenreaction.public",
+    "productName": "aGoldenReaction",
+    "files": [
+      "single.js",
+      "main.js",
+      "preload.js",
+      "tray.js",
+      "savedir.js",
+      "clip.js",
+      "icon.png",
+      "update-config.json",
+      "web/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "artifactName": "aGoldenReaction.exe",
+      "unpackDirName": "aGoldenReaction"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "category": "Graphics",
+      "artifactName": "aGoldenReaction.AppImage",
+      "syncDesktopName": true
+    },
+    "publish": null
+  },
+  "desktopName": "aGoldenReaction.desktop"
+}
