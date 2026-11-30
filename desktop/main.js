@@ -37,7 +37,7 @@ function createWindow() {
   });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:\/\//.test(url)) shell.openExternal(url); return { action: "deny" }; });
   // The app never leaves its own page: a dropped file or a link must not replace it
-  win.webContents.on("will-navigate", (e, url) => {
+  win.webContents.on("will-navigate", (e, url) => { if (String(url).split("#")[0] === String(win.webContents.getURL()).split("#")[0]) return;      // the page reloading itself (a new language): allowed
     e.preventDefault();
     if (/^https?:\/\//.test(url)) shell.openExternal(url);
   });
@@ -122,7 +122,10 @@ ipcMain.handle("copy-file-url", async (_e, url, name) => {
       await clipboard.writeText(url);
       return { ok: true, path: file, linkOnly: true };
     }
-    await new Promise((res2, rej) => require("child_process").execFile("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", "& { Set-Clipboard -LiteralPath $args[0] }", file], { windowsHide: true, timeout: 20000 }, (err) => (err ? rej(err) : res2())));
+    // Windows: the helper program (helper/AgHelper.cs, built with the app; no window, no PowerShell) puts it on the
+    // clipboard as a file; if it can't, the link is copied instead
+    const put = await require("./aghelper").ask("clipfiles|" + file, 12000);
+    if (put !== "1") { await clipboard.writeText(url); return { ok: true, path: file, linkOnly: true }; }
     return { ok: true, path: file };
   } catch (err) { return { ok: false, error: String((err && err.message) || err).slice(0, 200) }; }
 });

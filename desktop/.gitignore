@@ -1,4 +1,5 @@
-node_modules/
 dist/
-web/
+native/
+node_modules/
 update-config.json
+web/

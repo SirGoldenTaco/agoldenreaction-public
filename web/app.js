@@ -42,8 +42,8 @@ const getText = async (u) => { const r = await fetch(viaApp(u)); if (!r.ok) thro
 const getJson = async (u) => JSON.parse(await getText(u));
 
 // Tenor's own search page carries its results (the API is gone since June 2026, the site isn't)
-SRC.tenor = async (q, kind) => {
-  if (kind === "image") return [];
+SRC.tenor = async (q, kind, page) => {
+  if (kind === "image" || page) return [];          // Tenor's page has one batch
   const html = await getText("https://tenor.com/search/" + encodeURIComponent(q.trim().replace(/\s+/g, "-")) + "-gifs");
   const m = /<script id="store-cache"[^>]*>([\s\S]*?)<\/script>/.exec(html); if (!m) return [];
   const j = JSON.parse(m[1]), groups = Object.values((j.universal && j.universal.search) || {});
@@ -58,9 +58,9 @@ SRC.tenor = async (q, kind) => {
 };
 
 // Bing Images: GIFs or pictures from the whole web
-SRC.bing = async (q, kind) => {
+SRC.bing = async (q, kind, page) => {
   const filt = kind === "gif" ? "+filterui:photo-animatedgif" : kind === "image" ? "+filterui:photo-photo" : "";
-  const html = await getText("https://www.bing.com/images/async?q=" + encodeURIComponent(q) + "&first=0&count=40&mmasync=1&adlt=" + (OPT.safe ? "strict" : "off") + (filt ? "&qft=" + encodeURIComponent(filt) : ""));
+  const html = await getText("https://www.bing.com/images/async?q=" + encodeURIComponent(q) + "&first=" + (page || 0) * 40 + "&count=40&mmasync=1&adlt=" + (OPT.safe ? "strict" : "off") + (filt ? "&qft=" + encodeURIComponent(filt) : ""));
   const out = [], seen = new Set();
   const dec = (s) => s.replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
   for (const mm of html.matchAll(/\sm="(\{[^"]*\})"/g)) {
@@ -74,9 +74,11 @@ SRC.bing = async (q, kind) => {
 };
 
 // Reddit's reaction communities (pictures and GIFs people already use as reactions)
-SRC.reddit = async (q, kind) => {
+SRC.reddit = async (q, kind, page, cur) => {
+  if (page && !(cur && cur.after)) return [];
   const subs = kind === "image" ? "reactionpics+memes" : kind === "gif" ? "reactiongifs+HighQualityGifs+gifs" : "reactiongifs+reactionpics+HighQualityGifs";
-  const j = await getJson("https://www.reddit.com/r/" + subs + "/search.json?q=" + encodeURIComponent(q) + "&restrict_sr=1&sort=relevance&limit=40&raw_json=1" + (OPT.safe ? "&include_over_18=0" : ""));
+  const j = await getJson("https://www.reddit.com/r/" + subs + "/search.json?q=" + encodeURIComponent(q) + "&restrict_sr=1&sort=relevance&limit=40&raw_json=1" + (OPT.safe ? "&include_over_18=0" : "") + (page && cur && cur.after ? "&after=" + encodeURIComponent(cur.after) : ""));
+  if (cur) cur.after = (j.data && j.data.after) || "";
   const out = [];
   for (const c of (j.data && j.data.children) || []) {
     const d = c.data || {}; if (OPT.safe && d.over_18) continue;
@@ -92,9 +94,9 @@ SRC.reddit = async (q, kind) => {
 };
 
 // Klipy (what Discord's own GIF picker uses): with your free key from klipy.com/developers
-SRC.klipy = async (q, kind) => {
+SRC.klipy = async (q, kind, page) => {
   if (!OPT.klipyKey || kind === "image") return [];
-  const j = await getJson("https://api.klipy.com/api/v1/" + encodeURIComponent(OPT.klipyKey) + "/gifs/search?q=" + encodeURIComponent(q) + "&per_page=40&rating=" + (OPT.safe ? "pg-13" : "r"));
+  const j = await getJson("https://api.klipy.com/api/v1/" + encodeURIComponent(OPT.klipyKey) + "/gifs/search?q=" + encodeURIComponent(q) + "&per_page=40&page=" + ((page || 0) + 1) + "&rating=" + (OPT.safe ? "pg-13" : "r"));
   const pick = (files, size, type) => files && files[size] && files[size][type];
   return ((j.data && j.data.data) || []).map((x) => {
     const f = x.files || x.file || {}, big = pick(f, "hd", "gif") || pick(f, "md", "gif"), small = pick(f, "sm", "gif") || pick(f, "xs", "gif") || big, still = pick(f, "sm", "jpg") || pick(f, "md", "jpg") || small;
@@ -103,17 +105,19 @@ SRC.klipy = async (q, kind) => {
 };
 
 // GIPHY: with your free beta key from developers.giphy.com (100 searches an hour)
-SRC.giphy = async (q, kind) => {
+SRC.giphy = async (q, kind, page) => {
   if (!OPT.giphyKey || kind === "image") return [];
-  const j = await getJson("https://api.giphy.com/v1/gifs/search?api_key=" + encodeURIComponent(OPT.giphyKey) + "&q=" + encodeURIComponent(q) + "&limit=40&rating=" + (OPT.safe ? "pg-13" : "r"));
+  const j = await getJson("https://api.giphy.com/v1/gifs/search?api_key=" + encodeURIComponent(OPT.giphyKey) + "&q=" + encodeURIComponent(q) + "&limit=40&offset=" + (page || 0) * 40 + "&rating=" + (OPT.safe ? "pg-13" : "r"));
   return (j.data || []).map((x) => { const i = x.images || {}, big = i.original || i.downsized; return big ? { id: "giphy:" + x.id, url: big.url, preview: (i.fixed_width || big).url, still: (i.fixed_width_still || i.original_still || big).url, title: x.title || "", page: x.url || "", share: x.url || big.url, src: "GIPHY", kind: "gif", w: +big.width, h: +big.height } : null; }).filter(Boolean);
 };
 const SOURCES = [["tenor", "srcTenor"], ["klipy", "srcKlipy"], ["giphy", "srcGiphy"], ["reddit", "srcReddit"], ["bing", "srcBing"]];
 
 // every source for every phrase, at once; results mixed so the top of each source comes first
-async function gather(phrases, kind, onNote) {
-  const jobs = [];
-  for (const p of phrases) for (const [name, opt] of SOURCES) if (OPT[opt]) jobs.push(SRC[name](p, kind).then((r) => ({ name, p, r }), (e) => { alog(name + " search failed: " + plain(e)); return { name, p, r: [], err: plain(e) }; }));
+// page: 0 for a new search, 1, 2… for "More results" (the next batch from each source that's on); cursors keeps where
+// a source that pages by token (Reddit) got to
+async function gather(phrases, kind, onNote, page, cursors) {
+  const jobs = []; page = page || 0; cursors = cursors || {};
+  for (const p of phrases) for (const [name, opt] of SOURCES) if (OPT[opt]) jobs.push(SRC[name](p, kind, page, cursors[name + "|" + p] || (cursors[name + "|" + p] = {})).then((r) => ({ name, p, r }), (e) => { alog(name + " search failed: " + plain(e)); return { name, p, r: [], err: plain(e) }; }));
   const got = await Promise.all(jobs);
   const errs = got.filter((g) => g.err); if (errs.length && errs.length === got.length && onNote) onNote("No source answered: " + errs[0].err);
   const seen = new Set(), out = [];
@@ -178,14 +182,14 @@ async function aiRank(q, plan, items, onNote) {
 }
 
 /* ---------------------------------------------------------------- searching */
-const R = { q: "", items: [], picks: [], why: {}, busy: 0, note: "" };
+const R = { q: "", items: [], picks: [], why: {}, busy: 0, note: "", page: 0, plan: null, cursors: {}, kind: "", more: false };
 const CACHE = store.get("aiCache", {});           // AI answers kept a week: the same search again costs nothing
 async function search(q) {
   q = (q || $("q").value).trim(); if (!q) return;
   if (!SOURCES.some(([, o]) => OPT[o])) { toast("Switch on at least one source first: Settings → Sources.", true, 7000); tab("set"); return; }
   $("q").value = q; remember(q);
   const my = ++R.busy, kind = OPT.kind;
-  Object.assign(R, { q, items: [], picks: [], why: {}, note: "" });
+  Object.assign(R, { q, items: [], picks: [], why: {}, note: "", page: 0, plan: null, cursors: {}, kind, more: false });
   setNote(aiOn() ? "Claude is planning the search…" : "Searching…"); drawResults();
   const note = (t) => { if (my === R.busy) setNote(t); };
   let plan = { phrases: [q], looks: "" };
@@ -194,9 +198,9 @@ async function search(q) {
     if (aiOn()) { try { plan = kept ? kept.plan : await aiPlan(q, kind); } catch (e) { note("Claude couldn't plan this one (" + plain(e) + "): plain search."); alog("ai plan failed: " + plain(e)); } }
     if (my !== R.busy) return;
     note("Searching " + plan.phrases.map((p) => "“" + p + "”").join(", ") + "…");
-    const items = await gather(plan.phrases, kind, note);
+    const items = await gather(plan.phrases, kind, note, 0, R.cursors);
     if (my !== R.busy) return;
-    R.items = items; drawResults();
+    R.items = items; R.plan = plan; R.more = items.length > 0; drawResults();
     if (!items.length) { note("Nothing found. Try other words."); return; }
     if (aiOn()) {
       if (kept && kept.picks) { R.picks = kept.picks; R.why = kept.why || {}; }
@@ -208,6 +212,19 @@ async function search(q) {
     } else note("");
     drawResults();
   } catch (e) { note(plain(e)); }
+}
+/* "More results": the next batch from every source that's on, only when the button is pressed (added below the others) */
+async function moreResults() {
+  if (!R.plan || R.loadingMore) return;
+  const my = R.busy; R.loadingMore = true; drawResults();
+  try {
+    const page = R.page + 1, got = await gather(R.plan.phrases, R.kind, (t) => setNote(t), page, R.cursors);
+    if (my !== R.busy) return;
+    const have = new Set(R.items.map((x) => x.url)), add = got.filter((x) => !have.has(x.url));
+    R.page = page; R.items = R.items.concat(add); R.more = add.length > 0;
+    setNote(add.length ? "" : "No more results from the sources that are on.");
+  } catch (e) { setNote(plain(e)); }
+  finally { R.loadingMore = false; if (my === R.busy) drawResults(); }
 }
 function pruneCache() { const ks = Object.keys(CACHE); if (ks.length > 120) ks.sort((a, b) => CACHE[a].at - CACHE[b].at).slice(0, ks.length - 120).forEach((k) => delete CACHE[k]); store.set("aiCache", CACHE); }
 function setNote(t) { R.note = t; const n = $("note"); n.textContent = t; n.hidden = !t; }
@@ -237,8 +254,9 @@ function drawResults() {
   R.picks.forEach((it) => top.appendChild(tile(it, R.why[it.url])));
   const inTop = new Set(R.picks.map((x) => x.url));
   const others = R.items.filter((x) => !inTop.has(x.url));
-  $("resultsHead").hidden = !others.length; $("resultsHead").firstChild.textContent = R.picks.length ? "More results" : "Results";
+  $("resultsHead").hidden = !others.length; $("resultsHead").firstChild.textContent = R.picks.length ? "Everything found" : "Results";
   others.forEach((it) => rest.appendChild(tile(it)));
+  const mb = $("moreBtn"); if (mb) { $("moreRow").hidden = !(R.items.length && (R.more || R.loadingMore)); mb.disabled = !!R.loadingMore; mb.textContent = R.loadingMore ? "Loading more…" : "More results"; }
 }
 function drawFav() {
   const g = $("fav"); if (!g) return; g.textContent = "";
@@ -354,6 +372,7 @@ function start() {
   $("vClose").onclick = closeItem; $("view").onclick = (e) => { if (e.target.id === "view") closeItem(); };
   $("vSave").onclick = saveCur; $("vDiscord").onclick = discordCur; $("vLink").onclick = copyLink;
   $("vFav").onclick = () => { const on = favToggle(cur); $("vFav").textContent = on ? "★ In Favorites" : "☆ Favorite"; $("vFav").classList.toggle("on", on); toast(on ? "Added to Favorites" : "Removed from Favorites"); drawResults(); };
+  $("moreBtn").onclick = moreResults;
   $("vPage").onclick = () => { if (cur && cur.page) window.open(cur.page, "_blank"); };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("view").hidden) closeItem(); if (e.key === "/" && document.activeElement !== $("q") && $("view").hidden) { e.preventDefault(); $("q").focus(); } });
   drawSettings(); drawRecent(); drawFav();

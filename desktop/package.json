@@ -16,6 +16,7 @@
     "electron-builder": "26.18.1"
   },
   "build": {
+    "afterPack": "./ag-afterpack.js",
     "appId": "ca.sirgoldentaco.agoldenreaction.public",
     "productName": "aGoldenReaction",
     "files": [
@@ -23,6 +24,9 @@
       "main.js",
       "preload.js",
       "tray.js",
+      "aghelper.js",
+      "danger.js",
+      "i18n-main.js",
       "savedir.js",
       "clip.js",
       "icon.png",
@@ -47,6 +51,15 @@
       "artifactName": "aGoldenReaction.exe",
       "unpackDirName": "aGoldenReaction"
     },
+    "extraResources": [
+      {
+        "from": "native",
+        "to": "native",
+        "filter": [
+          "aghelper.exe"
+        ]
+      }
+    ],
     "linux": {
       "target": [
         {
