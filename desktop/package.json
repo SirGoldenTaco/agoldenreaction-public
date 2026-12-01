@@ -20,6 +20,7 @@
     "appId": "ca.sirgoldentaco.agoldenreaction.public",
     "productName": "aGoldenReaction",
     "files": [
+      "self.js",
       "single.js",
       "main.js",
       "preload.js",
