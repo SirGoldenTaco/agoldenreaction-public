@@ -293,7 +293,7 @@ async function saveCur() {
   const it = cur; if (!it) return;
   toast("Saving…");
   const r = await NATIVE.save(it.url, fileName(it), mimeOf(it));
-  if (r && r.ok) { toast(r.browser ? "Downloading" : PHONE ? "Saved to Download/aGoldenReaction" : "Saved to " + (r.path ? r.path.split(/[\\/]/).slice(-2, -1)[0] : "your folder")); alog("saved " + it.src + " " + it.kind); }
+  if (r && r.ok) { toast(r.browser ? "Downloading" : PHONE ? "Saved to Download/aGoldenReaction" : "Saved to " + (r.path ? r.path.replace(/[\\/][^\\/]*$/, "") : "your folder")); alog("saved " + it.src + " " + it.kind); }
   else toast("Couldn't save it: " + ((r && r.error) || "no answer"), true, 5000);
 }
 async function discordCur() {

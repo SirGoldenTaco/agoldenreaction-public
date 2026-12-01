@@ -50,13 +50,17 @@ The first time you open it (and once after an update), a short **Start setup** g
 
 No Android version yet. Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) once it lists it.
 
+## Where your files go
+
+Your GIFs and pictures go in your own Windows account's folder, `C:\Users\<you>\aGolden\aGoldenReaction\Files` (Linux: `~/aGolden/aGoldenReaction/Files`), made when the first one is saved. Only your account can open it, so each account on a shared PC has its own. A folder an earlier version used that still holds files keeps being used (nothing moves by itself). **Settings → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
+
 ## What it touches on your PC
 
 ### Windows
 | | |
 |---|---|
 | **Reads** | Nothing of yours outside its own settings. |
-| **Writes** | `%APPDATA%\aGoldenReaction` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `Documents\aGoldenReaction` (or the folder you choose). While an update you chose installs: the new `.exe` next to the old one, swapped in place. |
+| **Writes** | `%APPDATA%\aGoldenReaction` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `C:\Users\<you>\aGolden\aGoldenReaction\Files` (or the folder you choose). While an update you chose installs: the new `.exe` next to the old one, swapped in place. |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -64,7 +68,7 @@ No Android version yet. Or install it from [aGoldenHub](https://github.com/SirGo
 | | |
 |---|---|
 | **Reads** | Nothing of yours outside its own settings. |
-| **Writes** | `~/.config/aGoldenReaction` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `~/Documents/aGoldenReaction` (or the folder you choose). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Writes** | `~/.config/aGoldenReaction` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `~/aGolden/aGoldenReaction/Files` (or the folder you choose). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
 | **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -109,9 +113,9 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 **By hand:**
 
-**Windows:** Close it (also from the tray) and delete `aGoldenReaction.exe`, then `%APPDATA%\aGoldenReaction` and, if you want, what you saved in `Documents\aGoldenReaction`. If you turned on *Start with Windows*, turn it off first.
+**Windows:** Close it (also from the tray) and delete `aGoldenReaction.exe`, then `%APPDATA%\aGoldenReaction` and, if you want, what you saved in `C:\Users\<you>\aGolden\aGoldenReaction\Files`. If you turned on *Start with Windows*, turn it off first.
 
-**Linux:** Close it (also from the tray) and delete `aGoldenReaction.AppImage`, then `~/.config/aGoldenReaction` and, if you want, what you saved in `~/Documents/aGoldenReaction`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
+**Linux:** Close it (also from the tray) and delete `aGoldenReaction.AppImage`, then `~/.config/aGoldenReaction` and, if you want, what you saved in `~/aGolden/aGoldenReaction/Files`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
 
 ## Notes
 
