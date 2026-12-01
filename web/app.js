@@ -139,7 +139,7 @@ async function claude(body) {
   if (r.status !== 200) throw new Error(r.status === 401 ? "That Claude API key isn't accepted. Check it in Settings." : r.status === 429 || r.status === 529 ? "Claude is busy right now. Try again in a minute." : (j && j.error && j.error.message) || "Claude answered " + r.status + ".");
   return j;
 }
-const claudeForm = (name, props) => ({ tools: [{ name, description: "Report the answer.", input_schema: { type: "object", properties: props, required: Object.keys(props) } }], tool_choice: { type: "tool", name } });
+const claudeForm = (name, props) => ({ tools: [{ name, description: "Report the answer.", input_schema: { type: "object", properties: props, required: Object.keys(props) } }], tool_choice: { type: "auto" }, system: "Answer only by calling the " + name + " tool, with nothing else." });
 function claudeJson(resp) {
   const parts = (resp && resp.content) || [], tool = parts.find((c) => c.type === "tool_use" && c.input);
   if (tool) return tool.input;
