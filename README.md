@@ -51,9 +51,26 @@ The first time you open it (and once after an update), a short **Start setup** g
 
 No Android version yet. Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) once it lists it.
 
-## Where your files go
+The .exe and the AppImage run from any folder you put them in, and you can move them any time: what the app keeps is in
+its own folder (see [Where it keeps things](#where-it-keeps-things)), never next to it.
 
-Your GIFs and pictures go in your own Windows account's folder, `C:\Users\<you>\aGolden\aGoldenReaction\Files` (Linux: `~/aGolden/aGoldenReaction/Files`), made when the first one is saved. Only your account can open it, so each account on a shared PC has its own. A folder an earlier version used that still holds files keeps being used (nothing moves by itself). **Settings → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
+## Where it keeps things
+
+- **Windows:** everything the app keeps is in one folder of your own Windows account, `C:\Users\<you>\aGolden\aGoldenReaction`:
+  `Settings` (its settings, Favorites, Claude's kept answers, your keys if you add them; your searches only if you turn that on), `Files` (what you save, unless you pick another folder) and, if the app needs a helper program, `bin` (checked against its
+  SHA-256 before every start; nothing is run from a temporary folder). Only your account can open it, so each account
+  on a shared PC has its own.
+- **Linux:** the same, in `~/aGolden/aGoldenReaction`.
+- **The .exe (or AppImage) can sit in any folder** and you can move it any time: nothing depends on where it is. It never
+  moves by itself.
+- **Coming from an earlier version:** its settings are moved here once from `%APPDATA%\aGoldenReaction` (Linux `~/.config/aGoldenReaction`);
+  the old folder is removed only after the copy is checked. A files folder an earlier version used that still holds
+  files keeps being used (nothing moves by itself).
+- **Keys (your Claude, Klipy and GIPHY keys) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
+  system keyring (without a keyring: only while the app runs, so you enter it again next time).
+  One an earlier version kept in plain text is encrypted the first time it's read.
+
+**Settings → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
 
 ## What it touches on your PC
 
@@ -61,7 +78,7 @@ Your GIFs and pictures go in your own Windows account's folder, `C:\Users\<you>\
 | | |
 |---|---|
 | **Reads** | Nothing of yours outside its own settings. |
-| **Writes** | `%APPDATA%\aGoldenReaction` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `C:\Users\<you>\aGolden\aGoldenReaction\Files` (or the folder you choose). While an update you chose installs: the new `.exe` next to the old one, swapped in place. |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenReaction\Settings` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `C:\Users\<you>\aGolden\aGoldenReaction\Files` (or the folder you choose). While an update you chose installs: the new `.exe` next to the old one, swapped in place. |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -69,7 +86,7 @@ Your GIFs and pictures go in your own Windows account's folder, `C:\Users\<you>\
 | | |
 |---|---|
 | **Reads** | Nothing of yours outside its own settings. |
-| **Writes** | `~/.config/aGoldenReaction` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `~/aGolden/aGoldenReaction/Files` (or the folder you choose). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Writes** | `~/aGolden/aGoldenReaction/Settings` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `~/aGolden/aGoldenReaction/Files` (or the folder you choose). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
 | **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -85,7 +102,19 @@ Everything else happens only when you use the feature:
 - **Update checks:** `api.github.com`: this repo's newest release, and its download when you press Update.
 - **Open the page:** opens it in your browser, only when you click it.
 
+- **The aGoldenHub card and bar** (Settings → aGoldenHub): the card shows one of the other public aGolden apps, with a link to
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Show the aGoldenHub bar at the bottom of the app** (off at first) adds a bar that goes through them. Both are
+  plain links: nothing is loaded or sent until you click one.
+
 That's the complete list of addresses in the code. There's no account, no ads, no analytics and no log server. A Claude API key, if you add one, stays on your device and goes only to `api.anthropic.com` (each search costs a little on your own Claude Console account).
+
+## Pop-ups and command windows
+
+Every question and message is the app's own pop-up, in its own look. A command window shows only in two cases, and an
+in-app pop-up says so first, with what it does: while an update installs (**Update to v…**, **Force update**, or
+**Install right away when I press Check for updates**: Windows' own command prompt waits for the app to close, puts the
+new version in place of the old .exe, opens the app again and closes itself), and for **Reset the app** / **Uninstall**
+in the Danger zone (it finishes the job once the app has closed).
 
 ## Checking it yourself
 
@@ -108,15 +137,25 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 ## Removing it
 
-> ⚠️ **Reset the app** and **Uninstall and delete its settings** can't be undone: they delete your **Favorites**, your keys and your remembered searches (files you saved stay). Plain **Uninstall** keeps them, so you get them back if you install the app again.
+> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete your Favorites, your keys and your remembered searches, with its settings. **Files you saved stay** unless you tick the box below.
 
-**From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app asks once more and shows what will be deleted; nothing happens unless you say Yes. **Reset the app** deletes its settings and opens it again; **Uninstall** removes the app's own file (or, in an unzipped copy, only the files on its own list that are still exactly as built: same name, size and SHA-256), its Start menu shortcuts and starting with Windows; **Uninstall and delete its settings** does both. Folders go only if nothing else is left in them. One plain, visible command window does what only works once the app has closed. Files you saved with it always stay.
+**From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app
+asks once more and shows exactly what goes and what stays; nothing happens unless you say Yes.
+
+- **Reset the app** empties its `Settings` folder and opens it again.
+- **Uninstall** removes its `Settings` and `bin`, its shortcuts and starting with Windows (Linux: at sign-in), then tells you
+  where the .exe is (it is deleted too only when it sits inside the app's folder; otherwise delete it yourself).
+  **Files you saved stay**, unless you tick **Also delete my saved files (N files, X MB)** (unticked at first). A folder you
+  picked yourself always stays. The app's folder goes only if nothing is left in it.
 
 **By hand:**
 
-**Windows:** Close it (also from the tray) and delete `aGoldenReaction.exe`, then `%APPDATA%\aGoldenReaction` and, if you want, what you saved in `C:\Users\<you>\aGolden\aGoldenReaction\Files`. If you turned on *Start with Windows*, turn it off first.
+**Windows:** Close it (also from the tray) and delete `aGoldenReaction.exe` wherever you put it, then `C:\Users\<you>\aGolden\aGoldenReaction`
+(its `Files` folder holds what you saved: keep it if you want it). If you turned on *Start with Windows*, turn it off first.
 
-**Linux:** Close it (also from the tray) and delete `aGoldenReaction.AppImage`, then `~/.config/aGoldenReaction` and, if you want, what you saved in `~/aGolden/aGoldenReaction/Files`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
+**Linux:** Close it (also from the tray) and delete `aGoldenReaction.AppImage`, then `~/aGolden/aGoldenReaction`. If you turned on *Start when I sign in*,
+turn it off first (or delete its file in `~/.config/autostart`). A key kept in your system keyring stays there until you remove
+it with your desktop's keyring app.
 
 ## Notes
 
