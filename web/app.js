@@ -117,7 +117,7 @@ const SOURCES = [["tenor", "srcTenor"], ["klipy", "srcKlipy"], ["giphy", "srcGip
 // a source that pages by token (Reddit) got to
 async function gather(phrases, kind, onNote, page, cursors) {
   const jobs = []; page = page || 0; cursors = cursors || {};
-  for (const p of phrases) for (const [name, opt] of SOURCES) if (OPT[opt]) jobs.push(SRC[name](p, kind, page, cursors[name + "|" + p] || (cursors[name + "|" + p] = {})).then((r) => ({ name, p, r }), (e) => { alog(name + " search failed: " + plain(e)); return { name, p, r: [], err: plain(e) }; }));
+  for (const p of phrases) for (const [name, opt] of SOURCES) if (OPT[opt]) jobs.push(SRC[name](p, kind, page, cursors[name + "|" + p] || (cursors[name + "|" + p] = {})).then((r) => ({ name, p, r }), (e) => { return { name, p, r: [], err: plain(e) }; }));
   const got = await Promise.all(jobs);
   const errs = got.filter((g) => g.err); if (errs.length && errs.length === got.length && onNote) onNote("No source answered: " + errs[0].err);
   const seen = new Set(), out = [];
@@ -195,7 +195,7 @@ async function search(q) {
   let plan = { phrases: [q], looks: "" };
   const key = kind + "|" + q.toLowerCase(), kept = CACHE[key] && Date.now() - CACHE[key].at < 7 * 864e5 ? CACHE[key] : null;
   try {
-    if (aiOn()) { try { plan = kept ? kept.plan : await aiPlan(q, kind); } catch (e) { note("Claude couldn't plan this one (" + plain(e) + "): plain search."); alog("ai plan failed: " + plain(e)); } }
+    if (aiOn()) { try { plan = kept ? kept.plan : await aiPlan(q, kind); } catch (e) { note("Claude couldn't plan this one (" + plain(e) + "): plain search."); } }
     if (my !== R.busy) return;
     note("Searching " + plan.phrases.map((p) => "“" + p + "”").join(", ") + "…");
     const items = await gather(plan.phrases, kind, note, 0, R.cursors);
@@ -206,7 +206,7 @@ async function search(q) {
       if (kept && kept.picks) { R.picks = kept.picks; R.why = kept.why || {}; }
       else {
         try { const r = await aiRank(q, plan, items, note); if (my !== R.busy) return; R.picks = r.order; R.why = r.why; CACHE[key] = { at: Date.now(), plan, picks: r.order, why: r.why }; pruneCache(); }
-        catch (e) { note("Claude couldn't sort these (" + plain(e) + "). Showing everything found."); alog("ai rank failed: " + plain(e)); drawResults(); return; }
+        catch (e) { note("Claude couldn't sort these (" + plain(e) + "). Showing everything found."); drawResults(); return; }
       }
       note(R.picks.length ? "" : "Claude didn't find a great match: here is everything found.");
     } else note("");
@@ -293,7 +293,7 @@ async function saveCur() {
   const it = cur; if (!it) return;
   toast("Saving…");
   const r = await NATIVE.save(it.url, fileName(it), mimeOf(it));
-  if (r && r.ok) { toast(r.browser ? "Downloading" : PHONE ? "Saved to Download/aGoldenReaction" : "Saved to " + (r.path ? r.path.replace(/[\\/][^\\/]*$/, "") : "your folder")); alog("saved " + it.src + " " + it.kind); }
+  if (r && r.ok) { toast(r.browser ? "Downloading" : PHONE ? "Saved to Download/aGoldenReaction" : "Saved to " + (r.path ? r.path.replace(/[\\/][^\\/]*$/, "") : "your folder")); }
   else toast("Couldn't save it: " + ((r && r.error) || "no answer"), true, 5000);
 }
 async function discordCur() {
@@ -378,7 +378,7 @@ function start() {
   drawSettings(); drawRecent(); drawFav();
   initUpdates();
   ["dragover", "drop"].forEach((t) => document.addEventListener(t, (e) => e.preventDefault()));
-  alog("opened" + (DESK ? (/Linux/.test(navigator.userAgent) ? " on Linux" : " on Windows") : ""));
+
   $("q").focus();
 }
 start();

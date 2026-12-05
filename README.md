@@ -29,6 +29,7 @@ The first time you open it (and once after an update), a short **Start setup** g
 - **Sources you choose:** **Tenor**, **the web** (Bing Images), **Reddit** (r/reactiongifs, r/reactionpics, r/HighQualityGifs), and **Klipy** or **GIPHY** with your own free key. **None is on at first**: pick them in *Settings → Sources*.
 - **Safe search:** adult results stay out unless you turn on *Show adult results* (off).
 - **Claude (optional, off):** with your own Claude API key, Claude turns what you describe into the right searches and meme names, then looks at the candidates and puts the real matches first. You pay Anthropic for it, per search. Its answers are kept a week on this device, so the same search again costs nothing (*Forget Claude's kept answers* clears them).
+- **AI stays out of sight until you want it.** Settings → **Show AI features** starts off: until you turn it on, nothing about AI shows anywhere in the app, every AI setting is off, and nothing is ever sent to an AI.
 - **Then:** **Copy for Discord** puts the file itself on the clipboard (Ctrl+V in Discord uploads it, still animated; on Linux this needs `wl-clipboard` or `xclip`, otherwise its link is copied and the app says so). **Save** it, keep it in **Favorites** (✕ removes one), or **Copy link**.
 - **Remember my searches (optional, off):** your last searches under the search box, on this device only (✕ forgets one, Clear all forgets them all). Off: nothing is kept after a search. Turning it off asks whether to forget the ones kept.
 - **Play GIFs in the results (optional, off):** off, results are still pictures until you point at one (less data). A GIF or picture that can't be loaded says *Couldn't load*.
@@ -72,14 +73,13 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 
 **Settings → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
 
-**A note from aGoldenHub (Windows).** Only if you use [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) and click this app there while it is already open, and Windows won't let the Hub bring the window up itself (the app sits in the tray, for example): the Hub writes `C:\Users\<you>\aGolden\aGoldenReaction\Settings\raise.txt`, holding a time stamp and nothing else. The app looks for that file about twice a second, deletes it and brings its window to the front. If the app hasn't taken it after about a second, the Hub deletes it itself; the app also deletes a leftover one when it starts. Nothing is read from the note and nothing goes online.
-
 ## What it touches on your PC
 
 ### Windows
 | | |
 |---|---|
 | **Reads** | Nothing of yours outside its own settings. |
+| **Notes from aGoldenHub** | While the app runs, it looks about twice a second for two small note files in its own `Settings` folder: `quit.txt`, left by [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) before it updates, uninstalls or closes the app, or by a second copy of this app when you choose its **Force close** (the open copy then quits the normal way), and `raise.txt`, left by aGoldenHub when you click the app there while it is already open (it comes to the front). The app deletes the note and reads nothing from it; it also deletes a leftover one when it starts. Nothing goes online. |
 | **Writes** | `C:\Users\<you>\aGolden\aGoldenReaction\Settings` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `C:\Users\<you>\aGolden\aGoldenReaction\Files` (or the folder you choose). While an update you chose installs: the new `.exe` next to the old one, swapped in place. |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
@@ -101,7 +101,7 @@ Everything else happens only when you use the feature:
 - **A search** (only when you start one): **your words** go to the sources you switched on: `tenor.com` (its search page), `www.bing.com` (Bing Images), `www.reddit.com`, `api.klipy.com` (with your Klipy key), `api.giphy.com` (with your GIPHY key). The GIFs and pictures they answer with are loaded from where they are. Those sites see your IP address, as for any search. Requests to Reddit say they come from aGoldenReaction; the others use a normal browser name.
 - **Claude (optional, off):** only if you turn it on and add your key: your words, and small still frames of up to 40 candidates, go to `api.anthropic.com`.
 - **Copy for Discord / Save:** downloads that one GIF or picture from where it is.
-- **Update checks:** `api.github.com`: this repo's newest release, and its download when you press Update.
+- **Update checks:** `github.com`: where this repo's "newest release" address points (that is the newest version), and the file's plain download link when you press Update. GitHub doesn't count either one against its hourly limit; if it ever says "too many", the app tells you the time to try again.
 - **Open the page:** opens it in your browser, only when you click it.
 
 - **The aGoldenHub card and bar** (Settings → aGoldenHub): the card shows one of the other public aGolden apps, with a link to
