@@ -1,4 +1,4 @@
-<!-- source-sha256: 184b27f9b64a72916ee624b7a6e523b62ab84664a0bd51766084a790788dad19 -->
+<!-- source-sha256: cbc6705c92e0151f8f961cdf9891ae7aabc829308f9c50a35e7461aa5a27cb75 -->
 > Questa pagina è stata tradotta automaticamente e può contenere errori. La pagina in inglese è il riferimento: [README.md](README.md).
 
 # aGoldenReaction
@@ -21,7 +21,7 @@ qualsiasi momento: un menu pieghevole, con una casella di ricerca, ogni lingua s
 
 ## Ringraziamenti speciali
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): cervello umano, test e idee
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): cervello umano, test e idee
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): cervello umano, test e idee
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): cervello umano, test e idee
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): cervello umano, test e idee

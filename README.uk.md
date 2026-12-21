@@ -1,4 +1,4 @@
-<!-- source-sha256: 184b27f9b64a72916ee624b7a6e523b62ab84664a0bd51766084a790788dad19 -->
+<!-- source-sha256: cbc6705c92e0151f8f961cdf9891ae7aabc829308f9c50a35e7461aa5a27cb75 -->
 > Цю сторінку перекладено автоматично, вона може містити помилки. Основною є сторінка англійською: [README.md](README.md).
 
 # aGoldenReaction
@@ -18,7 +18,7 @@
 
 ## Особлива подяка
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): людський мозок, тестування та ідеї
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): людський мозок, тестування та ідеї
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): людський мозок, тестування та ідеї
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): людський мозок, тестування та ідеї
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): людський мозок, тестування та ідеї

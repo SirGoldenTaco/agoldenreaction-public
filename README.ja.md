@@ -1,4 +1,4 @@
-<!-- source-sha256: 184b27f9b64a72916ee624b7a6e523b62ab84664a0bd51766084a790788dad19 -->
+<!-- source-sha256: cbc6705c92e0151f8f961cdf9891ae7aabc829308f9c50a35e7461aa5a27cb75 -->
 > このページは機械翻訳されており、誤りが含まれている可能性があります。英語のページが基準です: [README.md](README.md)
 
 # aGoldenReaction
@@ -18,7 +18,7 @@ Discord で素早く適切なリアクション GIF や画像を見つけ、お�
 
 ## スペシャルサンクス
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人間の脳、テストとアイデア
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 人間の脳、テストとアイデア
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人間の脳、テストとアイデア
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人間の脳、テストとアイデア
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人間の脳、テストとアイデア

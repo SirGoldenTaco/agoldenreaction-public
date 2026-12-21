@@ -1,4 +1,4 @@
-<!-- source-sha256: 184b27f9b64a72916ee624b7a6e523b62ab84664a0bd51766084a790788dad19 -->
+<!-- source-sha256: cbc6705c92e0151f8f961cdf9891ae7aabc829308f9c50a35e7461aa5a27cb75 -->
 > Ta strona została przetłumaczona maszynowo i może zawierać błędy. Wersją odniesienia jest strona po angielsku: [README.md](README.md).
 
 # aGoldenReaction
@@ -18,7 +18,7 @@ Aplikacja otwiera się w języku urządzenia, jeśli go posiada, w przeciwnym ra
 
 ## Specjalne podziękowania
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): mózg, testy i pomysły
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): mózg, testy i pomysły
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): mózg, testy i pomysły
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): mózg, testy i pomysły
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): mózg, testy i pomysły
