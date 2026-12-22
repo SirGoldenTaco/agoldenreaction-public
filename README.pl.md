@@ -1,4 +1,4 @@
-<!-- source-sha256: e9d933cffcae0c8e2b75335cfe234efefcededa1c678fca7450edf3ca7ea441e -->
+<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
 > Ta strona została przetłumaczona maszynowo i może zawierać błędy. Wersją odniesienia jest strona po angielsku: [README.md](README.md).
 
 # aGoldenReaction
@@ -69,6 +69,8 @@ Aby wyszukiwać, włącz co najmniej jedno źródło (**Ustawienia → Źródła
 3. Plik nie jest podpisany cyfrowo (to kosztuje co roku), więc Windows może wyświetlić komunikat *"Windows chroni Twój komputer"*: kliknij **Więcej informacji → Uruchom mimo to**. Aby mieć pewność, że plik został naprawdę skompilowany z tego kodu, zobacz [Sprawdzanie samodzielnie](#checking-it-yourself).
 
 ### Linux (64-bit)
+> **Plik dla systemu Linux jest na razie wycofany.** Plik wersji 1.11 wycofano 22 grudnia 2026 r., ponieważ oznaczył go jeden z około 70 skanerów antywirusowych. Wygląda to na fałszywy alarm, ale plik pozostanie wycofany, dopóki przyczyna nie zostanie znaleziona i usunięta. Poniższe kroki znów zadziałają, gdy plik wróci. [Szczegóły](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/tag/v1.11).
+
 1. Pobierz **`aGoldenReaction.AppImage`** z [najnowszej wersji](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/latest).
 2. Umożliw jego uruchomienie: kliknij prawym przyciskiem myszy → Właściwości → *Zezwól na wykonywanie pliku jako programu*, lub użyj polecenia `chmod +x aGoldenReaction.AppImage`.
 3. Otwórz go. Nie wymaga instalacji ani uprawnień administratora. Jeśli się nie otworzy, uruchom go z terminala, aby sprawdzić przyczynę; niektóre systemy wymagają FUSE 2 dla plików AppImage (Ubuntu 24.04 lub nowszy: `sudo apt install libfuse2t64`).

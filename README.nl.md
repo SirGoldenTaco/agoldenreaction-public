@@ -1,4 +1,4 @@
-<!-- source-sha256: e9d933cffcae0c8e2b75335cfe234efefcededa1c678fca7450edf3ca7ea441e -->
+<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenReaction
@@ -69,6 +69,8 @@ Om te zoeken, schakel je ten minste één bron in (**Instellingen → Bronnen**)
 3. Het bestand is niet code-gesigneerd (dat kost elk jaar geld), dus Windows kan *"Windows heeft je pc beschermd"* tonen: klik op **Meer info → Alsnog uitvoeren**. Om zeker te zijn dat het bestand echt is gebouwd uit deze code, zie [Zelf controleren](#checking-it-yourself).
 
 ### Linux (64-bit)
+> **Het Linux-bestand is voorlopig weggehaald.** Dat van versie 1.11 is op 22 december 2026 weggehaald, omdat een van de ongeveer 70 virusscanners het heeft gemeld. Het lijkt vals alarm, maar het blijft weg tot de oorzaak gevonden en opgelost is. De stappen hieronder werken weer zodra het terug is. [Details](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/tag/v1.11).
+
 1. Download **`aGoldenReaction.AppImage`** van de [nieuwste release](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/latest).
 2. Maak het uitvoerbaar: rechtermuisknop → Eigenschappen → *Bestand als programma uitvoeren*, of `chmod +x aGoldenReaction.AppImage`.
 3. Open het. Niets te installeren, geen administratieve rechten nodig. Als het niet opent, start het dan vanuit een terminal om te zien waarom; sommige systemen hebben FUSE 2 nodig voor AppImages (Ubuntu 24.04 of nieuwer: `sudo apt install libfuse2t64`).

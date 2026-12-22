@@ -1,4 +1,4 @@
-<!-- source-sha256: e9d933cffcae0c8e2b75335cfe234efefcededa1c678fca7450edf3ca7ea441e -->
+<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
 > Diese Seite wurde maschinell übersetzt und kann Fehler enthalten. Maßgeblich ist die englische Seite: [README.md](README.md).
 
 # aGoldenReaction
@@ -69,6 +69,8 @@ Um zu suchen, mindestens eine Quelle aktivieren (**Einstellungen → Quellen**) 
 3. Die Datei ist nicht code-signiert (das kostet jedes Jahr Geld), daher kann Windows die Meldung anzeigen: *„Windows hat deinen PC geschützt“*: Klicke auf **Weitere Informationen → Trotzdem ausführen**. Um sicherzustellen, dass die Datei wirklich aus diesem Code erstellt wurde, siehe [Selbst prüfen](#checking-it-yourself).
 
 ### Linux (64-Bit)
+> **Die Linux-Datei ist vorerst entfernt.** Die Datei der Version 1.11 wurde am 22. Dezember 2026 entfernt, weil einer von etwa 70 Virenscannern sie gemeldet hat. Es sieht nach einem Fehlalarm aus, aber sie bleibt entfernt, bis die Ursache gefunden und behoben ist. Die Schritte unten funktionieren wieder, sobald sie zurück ist. [Details](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/tag/v1.11).
+
 1. Lade **`aGoldenReaction.AppImage`** von der [neuesten Version](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/latest) herunter.
 2. Mache es ausführbar: Rechtsklick → Eigenschaften → *Datei als Programm ausführen erlauben*, oder `chmod +x aGoldenReaction.AppImage`.
 3. Öffne es. Es muss nichts installiert werden, keine Administratorrechte erforderlich. Falls es sich nicht öffnet, starte es aus einem Terminal, um den Grund zu sehen; einige Systeme benötigen FUSE 2 für AppImages (Ubuntu 24.04 oder neuer: `sudo apt install libfuse2t64`).

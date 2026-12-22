@@ -1,4 +1,4 @@
-<!-- source-sha256: e9d933cffcae0c8e2b75335cfe234efefcededa1c678fca7450edf3ca7ea441e -->
+<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
 
 # aGoldenReaction
@@ -69,6 +69,8 @@ Aramak için en az bir kaynağı (**Ayarlar → Kaynaklar**) ve **İnternet**'i 
 3. Dosya kod imzalı değil (bunun için her yıl para ödeniyor), bu nedenle Windows *"Windows bilgisayarınızı korudu"* diyebilir: **Daha fazla bilgi → Yine de çalıştır** seçeneğine tıklayın. Dosyanın gerçekten bu koddan derlendiğinden emin olmak için [Kendiniz kontrol edin](#checking-it-yourself) bölümüne bakın.
 
 ### Linux (64-bit)
+> **Linux dosyası şimdilik kaldırıldı.** 1.11 sürümünün dosyası, yaklaşık 70 virüs tarayıcısından biri işaretlediği için 22 Aralık 2026'da kaldırıldı. Yanlış alarm gibi görünüyor, ancak nedeni bulunup düzeltilene kadar geri konmayacak. Dosya geri geldiğinde aşağıdaki adımlar yeniden çalışacak. [Ayrıntılar](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/tag/v1.11).
+
 1. [En son sürüm](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/latest) sayfasından **`aGoldenReaction.AppImage`** dosyasını indirin.
 2. Çalıştırılabilir hale getirin: sağ tıklayın → Özellikler → *Dosyayı program olarak çalıştırmaya izin ver*, ya da `chmod +x aGoldenReaction.AppImage` komutunu çalıştırın.
 3. Dosyayı açın. Kurulum gerektirmez, yönetici yetkisi istemez. Açmazsa, nedenini görmek için terminalden başlatın; bazı sistemlerde AppImage dosyaları için FUSE 2 gereklidir (Ubuntu 24.04 veya daha yeni: `sudo apt install libfuse2t64`).

@@ -1,4 +1,4 @@
-<!-- source-sha256: e9d933cffcae0c8e2b75335cfe234efefcededa1c678fca7450edf3ca7ea441e -->
+<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
 > 本頁面為機器翻譯，可能有錯誤。以英文頁面為準：[README.md](README.md)
 
 # aGoldenReaction
@@ -67,6 +67,8 @@
 3. 該檔案未簽署數位簽章（這每年都需要費用），因此 Windows 可能會顯示 *"Windows protected your PC"*：請點擊 **More info → Run anyway**。若要確認該檔案確實是由此程式碼建置而成，請參閱 [Checking it yourself](#checking-it-yourself)。
 
 ### Linux (64-bit)
+> **Linux 檔案暫時下架。** 版本 1.11 的檔案已於 2026 年 12 月 22 日下架，因為約 70 個病毒掃描程式中有 1 個將其標記。這看起來是誤報，但在找到並修正原因之前不會重新上架。檔案恢復後，以下步驟即可再次使用。[詳細資訊](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/tag/v1.11)。
+
 1. 從 [最新發布版本](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/latest) 下載 **`aGoldenReaction.AppImage`**。
 2. 使其可執行：右鍵 → 屬性 → *允許將檔案執行為程式*，或使用 `chmod +x aGoldenReaction.AppImage`。
 3. 開啟它。無需安裝，也不需要管理員權限。如果無法開啟，請從終端機啟動以查看原因；某些系統需要 FUSE 2 才能運行 AppImages（Ubuntu 24.04 或更新版本：`sudo apt install libfuse2t64`）。

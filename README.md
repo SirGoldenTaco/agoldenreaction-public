@@ -68,6 +68,8 @@ To search, switch on at least one source (**Settings → Sources**) and **Intern
 3. The file isn't code-signed (that costs money every year), so Windows may say *"Windows protected your PC"*: click **More info → Run anyway**. To be sure the file is really built from this code, see [Checking it yourself](#checking-it-yourself).
 
 ### Linux (64-bit)
+> **The Linux file is down for now.** The one for version 1.11 was taken down on December 22, 2026, because one of about 70 virus scanners flagged it. It looks like a false alarm, but it stays down until the cause is found and fixed. The steps below work again once it's back. [Details](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/tag/v1.11).
+
 1. Download **`aGoldenReaction.AppImage`** from the [latest release](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/latest).
 2. Make it runnable: right-click → Properties → *Allow executing file as program*, or `chmod +x aGoldenReaction.AppImage`.
 3. Open it. Nothing to install, no administrator rights. If it doesn't open, start it from a terminal to see why; some systems need FUSE 2 for AppImages (Ubuntu 24.04 or newer: `sudo apt install libfuse2t64`).

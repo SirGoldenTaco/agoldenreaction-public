@@ -1,4 +1,4 @@
-<!-- source-sha256: e9d933cffcae0c8e2b75335cfe234efefcededa1c678fca7450edf3ca7ea441e -->
+<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
 > このページは機械翻訳されており、誤りが含まれている可能性があります。英語のページが基準です: [README.md](README.md)
 
 # aGoldenReaction
@@ -68,6 +68,8 @@
 3. このファイルはコード署名が施されていません（毎年費用がかかるため）、そのため Windows が *"Windows が PC を保護しました"* と表示する場合があります: **詳細情報 → 実行** をクリックしてください。このファイルが本当にこのコードからビルドされたものであることを確認するには、[自分で確認する](#checking-it-yourself) を参照してください。
 
 ### Linux (64-bit)
+> **Linux 用のファイルは現在取り下げています。** バージョン 1.11 のファイルは、約 70 のウイルススキャナーのうち 1 つが検出したため、2026 年 12 月 22 日に取り下げました。誤検出と思われますが、原因が見つかって修正されるまで公開しません。公開を再開すると、以下の手順がまた使えるようになります。[詳細](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/tag/v1.11)。
+
 1. [最新リリース](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/latest)から **`aGoldenReaction.AppImage`** をダウンロードします。
 2. 実行可能にします: 右クリック → プロパティ → *プログラムとしてファイルを実行を許可*、または `chmod +x aGoldenReaction.AppImage` を実行します。
 3. 開きます。インストールは不要で、管理者権限も不要です。開かない場合は、理由を確認するためにターミナルから起動してください。一部のシステムでは AppImage に FUSE 2 が必要です (Ubuntu 24.04 以降: `sudo apt install libfuse2t64`)。
