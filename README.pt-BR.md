@@ -1,20 +1,21 @@
-<!-- source-sha256: cbc6705c92e0151f8f961cdf9891ae7aabc829308f9c50a35e7461aa5a27cb75 -->
+<!-- source-sha256: e9d933cffcae0c8e2b75335cfe234efefcededa1c678fca7450edf3ca7ea441e -->
 > Esta página foi traduzida automaticamente e pode conter erros. A página em inglês é a referência: [README.md](README.md).
 
 # aGoldenReaction
 
-Encontre o GIF ou imagem de reação perfeita rapidamente, salve seus favoritos e cole no Discord. Para Windows e Linux.
+Encontre o GIF ou a imagem de reação certa rapidamente, mantenha seus favoritos e cole no Discord. Para Windows e Linux.
 
-Gratuito e de código aberto. Os downloads são construídos a partir do código deste repositório pelo GitHub, e você pode verificar isso por conta própria (veja [Verificando você mesmo](#checking-it-yourself)).
+Gratuito e de código aberto. Os downloads são gerados a partir do código deste repositório pelo GitHub, e você pode verificar isso por conta própria (veja [Verificando por conta própria](#checking-it-yourself)).
 
-## Languages
+## Idiomas
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 15 idiomas: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
-Українська, Türkçe, 日本語, 한국어, 简体中文 e 繁體中文. Todos exceto o English foram traduzidos com um modelo de IA local e então verificados: algumas linhas podem permanecer em English ou soar um pouco rígidas. Correções são bem-vindas (abra uma issue).
+Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. Todos, exceto o inglês, foram traduzidos com um modelo de IA local e depois
+verificados: algumas linhas podem permanecer em inglês ou soar um pouco rígidas. Correções são bem-vindas (abra uma issue).
 
-O app abre no idioma do seu dispositivo quando disponível, em English caso contrário. **Configurações → Idioma** permite alterá-lo a qualquer momento: um menu que pode ser recolhido, com uma caixa de pesquisa, cada idioma escrito em seu próprio nome. Todo o texto está dentro do app (`web/lang/`): nada é traduzido online e nada é baixado.
+O app abre no idioma do seu dispositivo, se disponível, ou em inglês caso contrário. **Configurações → Idioma** permite alterá-lo a qualquer momento: um menu que pode ser recolhido, com uma caixa de pesquisa, cada idioma escrito em seu próprio nome. Todo o texto está no próprio app (`web/lang/`): nada é traduzido online e nada é baixado.
 
 ## Agradecimentos especiais
 
@@ -26,112 +27,128 @@ O app abre no idioma do seu dispositivo quando disponível, em English caso cont
 ## Prévia
 
 <table>
-<tr><td align="center" valign="top"><a href="(L1)"> <img src="docs/screenshots/reaction-find-dark.png" width="420" alt="Find"></a><br><b>Find</b></td><td align="center" valign="top"><a href="(L2)"> <img src="docs/screenshots/reaction-settings-dark.png" width="420" alt="Configurações (tudo desativado)"></a><br><b>Configurações (tudo desativado)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/reaction-find-dark.png"><img src="docs/screenshots/reaction-find-dark.png" width="420" alt="Buscar"></a><br><b>Buscar</b></td><td align="center" valign="top"><a href="docs/screenshots/reaction-settings-dark.png"><img src="docs/screenshots/reaction-settings-dark.png" width="420" alt="Configurações (tudo desligado)"></a><br><b>Configurações (tudo desligado)</b></td></tr>
 </table>
 
-<sub>As capturas de tela são a própria interface do aplicativo, geradas a partir deste código (o pequeno rótulo *Web* ao lado do nome indica o modo de visualização em que foram tiradas). Não há captura de tela dos resultados da pesquisa propositalmente: eles mostrariam fotos de outras pessoas.</sub>
+<sub>As capturas de tela são da própria interface do aplicativo, geradas a partir deste código (o pequeno rótulo *Web* ao lado do nome é o modo de pré-visualização em que foram capturadas). Não há, de propósito, nenhuma captura de tela dos resultados de busca: elas mostrariam fotos de outras pessoas.</sub>
 
 ## Primeiro início
 
-Na primeira vez que você abrir o (aGolden app) (e uma vez após uma atualização), uma breve **Configuração inicial** percorre cada configuração, uma tela por vez. Nada muda a menos que você altere; **Pular a configuração inicial** deixa tudo como está, e Configurações → Configuração inicial → **Executar a configuração inicial novamente** a exibe novamente. **Perguntar antes de sair** (Configurações, desativado) faz com que o X e Sair perguntem primeiro.
+Na primeira vez que você abrir (e uma vez após uma atualização), um breve **Iniciar configuração** percorre as configurações: um caminho de etapas pelas quais você pode pular, com as configurações de cada etapa em cartões grandes, mostrando o que você alterou e **Desfazer** ao lado, com Voltar e Avançar sempre visíveis. Nada muda a menos que você mude; **Pular a configuração inicial** deixa tudo como está, e Configurações → Iniciar configuração → **Executar a configuração inicial novamente** mostra novamente. **Trazer configurações de outro aplicativo aGolden** (desativado inicialmente, exibido apenas quando outro aplicativo aGolden neste computador salvou seu visual) copia o tema, o idioma, a barra aGoldenHub e as alternâncias de Janela daquele aplicativo; nada sai do computador. **Perguntar antes de sair** (Configurações, desativado) faz com que o X e Sair perguntem primeiro.
+
+Para pesquisar, ative pelo menos uma fonte (**Configurações → Fontes**) e **Internet** (**Configurações → AI/Internet**): ambas começam desativadas.
 
 ## O que ele faz
 
-- **Pesquise com suas próprias palavras** ("surprised pikachu", "me when the build finally passes"), por GIFs, imagens ou ambos.
-- **Fontes que você escolhe:** **Tenor**, **a web** (Bing Images), **Reddit** (r/reactiongifs, r/reactionpics, r/HighQualityGifs) e **Klipy** ou **GIPHY** com sua própria chave gratuita. **Nenhuma está ativada inicialmente**: escolha-as em *Settings → Sources* (L1).
-- **Pesquisa segura:** resultados para adultos ficam de fora, a menos que você ative *Show adult results* (desativado).
-- **Claude (opcional, desativado):** com sua própria chave de API Claude, Claude transforma o que você descreve nas pesquisas e nomes de memes corretos, então analisa os candidatos e coloca as correspondências reais em primeiro lugar. Você paga à Anthropic por isso, por pesquisa. Suas respostas são mantidas por uma semana neste dispositivo, então a mesma pesquisa novamente não custa nada (*Forget Claude's kept answers* limpa-as).
-- **A IA permanece fora da vista até que você queira.** Settings → **Show AI features** começa desativado: até que você o ative, nada sobre IA aparece em lugar nenhum no aplicativo, todas as configurações de IA estão desativadas e nada é enviado para uma IA.
-- **Então:** **Copy for Discord** coloca o arquivo em si na área de transferência (Ctrl+V no Discord o carrega, ainda animado; no Linux isso precisa de `wl-clipboard` ou `xclip`, caso contrário, seu link é copiado e o aplicativo diz isso). **Save** (Salvar) para salvá-lo, mantenha-o em **Favorites** (✕ remove um), ou **Copy link** (Copiar link).
-- **Lembre-se das minhas pesquisas (opcional, desativado):** suas últimas pesquisas abaixo da caixa de pesquisa, apenas neste dispositivo (✕ esquece uma, Clear all esquece todas). Desativado: nada é mantido após uma pesquisa. Desativá-lo pergunta se você deseja esquecer os que foram mantidos.
-- **Reproduza GIFs nos resultados (opcional, desativado):** desativado, os resultados são imagens estáticas até que você aponte para um (menos dados). Um GIF ou imagem que não pode ser carregado diz *Couldn't load* (Não foi possível carregar).
-- **Updates:** *Check for updates* (o botão no topo). *Check for updates when the app opens* (Verificar atualizações quando o aplicativo abrir) e *Install right away when I press Check for updates* (Instalar imediatamente quando eu pressionar Verificar atualizações) (Settings → Updates) são opcionais (desativados).
-- **Sua aparência:** Temas Light, Dark e AMOLED, tamanho do texto, opções da bandeja e *Start with Windows* (Linux: *Start when I sign in*), todos desativados. No Linux, o ícone da bandeja precisa de suporte AppIndicator (no GNOME, uma extensão).
+- **Busque com suas próprias palavras** ("pikachu surpreso", "eu quando o build finalmente passa"), para GIFs, imagens ou ambos.
+- **Fontes que você escolhe:** **Tenor**, **a web** (Bing Images), **Reddit** (r/reactiongifs, r/reactionpics, r/HighQualityGifs) e **Klipy** ou **GIPHY** com sua própria chave gratuita. **Nenhuma está ativada no início**: escolha-as em *Configurações → Fontes*.
+- **Minha pasta (opcional, desativada):** uma pasta com suas próprias imagens e GIFs de reação (Configurações → Fontes, três níveis de profundidade). As cujos nomes de arquivo correspondem às suas palavras aparecem sob *Da minha pasta*. Nada nela é alterado ou enviado para qualquer lugar.
+- **Busca segura:** resultados adultos ficam de fora, a menos que você ative *Mostrar resultados adultos* (desativado).
+- **Internet (Configurações → AI/Internet, desativada no início):** enquanto estiver desativada, nada no app vai para a internet, exceto verificações de atualização (que têm seus próprios interruptores), então uma busca precisa que ela esteja ativada. Desativá-la primeiro mostra o que para.
+- **✦ Busca com IA (opcional, IA começa em Desativada):** em **Configurações → AI/Internet → Quem responde ✨**, escolha **Claude** (sua própria chave), **OpenRouter** (sua própria chave), **Outro serviço** (um endereço e chave compatíveis com OpenAI que você digita) ou **Neste PC (Ollama)** (nada sai do seu computador), depois ative **✦ Busca com IA**. A IA transforma o que você descreve nas buscas e nomes de memes corretos, depois examina os candidatos e coloca as correspondências reais primeiro, com algumas palavras sobre o porquê. Com um serviço pago, você paga aquele serviço, por busca. Vários podem ser marcados: então cada busca pergunta qual deles responde. Suas respostas são mantidas por uma semana neste dispositivo, então a mesma busca novamente não custa nada (*Esquecer as respostas mantidas da IA* as limpa). Enquanto a IA está em Desativada, nenhum botão ✦ aparece e nada é enviado para uma IA.
+- **Abrindo um** mostra-o ao lado dos resultados com seus botões: ← → vai para o anterior ou próximo, Enter copia-o para o Discord, e você pode arrastar a imagem diretamente para o Discord. **Mais como este** busca a partir do seu nome. **Humores rápidos** (Configurações → Buscar, desativado) adiciona buscas de um toque abaixo da caixa de busca (Sim, Não, Rir, Choqueado…).
+- **Depois:** **Copiar para o Discord** coloca o próprio arquivo na área de transferência (Ctrl+V no Discord faz o upload, ainda animado; no Linux isso precisa de `wl-clipboard` ou `xclip`, caso contrário seu link é copiado e o app diz isso). **Salvar** o, mantê-lo em **Favoritos** (✕ remove um) ou **Copiar link**.
+- **Limite de upload do Discord** (Configurações → Discord: 10, 50 ou 500 MB, 10 no início): um GIF aberto diz se cabe, **Cabe no Discord** exclui os conhecidos por serem pesados demais, e **Reduzir para o Discord** (desativado) copia a cópia mais leve oferecida pelo site (Tenor, Klipy e GIPHY têm uma), ou o link quando não há. O app não recodifica GIFs.
+- **Favoritos como prateleiras:** uma por coleção que você cria, com tags e uma busca entre nomes, tags e coleções. **Contar os favoritos que uso** (Configurações → Favoritos, desativado) adiciona as prateleiras Mais usados e Usados recentemente; ele conta apenas neste dispositivo (*Esquecer as contagens* as limpa).
+- **Lembrar minhas buscas (opcional, desativado):** suas últimas buscas abaixo da caixa de busca, apenas neste dispositivo (✕ esquece uma, Limpar tudo esquece todas). Desativado: nada é mantido após uma busca. Desativá-lo pergunta se deseja esquecer as mantidas.
+- **Reproduzir GIFs nos resultados (opcional, desativado):** desativado, os resultados são imagens estáticas até você apontar para um (menos dados). Um GIF ou imagem que não pode ser carregado diz *Não foi possível carregar*.
+- **Atualizações:** *Verificar atualizações* (o botão no topo) abre uma tela com cada etapa; o que está acontecendo agora fica no topo. *Verificar atualizações ao abrir o app*, *Instalar imediatamente quando eu pressionar Verificar atualizações* e *Fechar a tela de atualização por conta própria* (Configurações → Atualizações) são opcionais (desativados). Um download de atualização que é interrompido, não é um programa, ou não cabe em um disco cheio é recusado e diz o porquê.
+- **Backup (opcional, desativado):** o ícone de salvar ao lado de Configurações. Uma cópia das configurações do app (suas chaves apenas em uma cópia bloqueada com senha) vai para os lugares que você escolher: **uma pasta** (pastas do OneDrive, Google Drive ou Dropbox também funcionam), **uma chave USB** (copiada quando conectada) ou **WebDAV / Nextcloud** (apenas enquanto a Internet está ativada), a cada alteração, uma vez por dia ou apenas quando você pressionar. **Bloquear com uma senha** criptografa a cópia (AES-256-GCM, chave da sua senha com scrypt); **Comparar** mostra o que uma cópia alteraria e **Restaurar** a recupera. As cópias são mantidas em `C:\Users\<you>\aGolden\aGoldenReaction\Backups` (Linux `~/aGolden/aGoldenReaction/Backups`) e nos lugares que você escolheu.
+- **Logs:** o app mantém uma lista curta de seus próprios erros apenas neste computador (`Settings\logs\errors.txt`, no máximo 512 KB, um arquivo mais antigo mantido; Reset o esvazia). Nada é enviado. **Exportar meus logs** (Configurações → Logs) salva uma cópia com detalhes pessoais removidos primeiro (seu nome de usuário, o nome deste computador, sua pasta inicial, e-mail e endereços da internet, chaves) e mostra-a antes de você salvá-la.
+- **Seu visual:** o mesmo visual dos outros apps aGolden: as abas como uma linha de botões unidos na linha do topo, Configurações à direita. Em uma janela larga, Configurações é um quadro: cada grupo um cartão em 2 ou 3 colunas, uma busca no topo (ela também encontra correspondências próximas), Atualizações e a Zona de Perigo atravessando a parte inferior. **Onde o app está** mostra o .exe (AppImage) com **Mostrar** e **Mover…** (Iniciar com Windows e os atalhos o seguem). Temas Claro, Escuro e AMOLED, tamanho do texto, opções da bandeja e *Iniciar com Windows* (Linux: *Iniciar quando eu fizer login*), todos desativados. No Linux, o ícone da bandeja precisa de suporte a AppIndicator (no GNOME, uma extensão).
+- **Texto grande e janelas estreitas:** o tamanho do texto é o zoom real da janela; a linha do topo permanece uma linha (as coisas do próprio app encurtam primeiro, depois Verificar atualizações e Configurações se tornam ícones), e pop-ups, mensagens e Configurações permanecem dentro da janela.
+- **Telas de toque:** deslize para a esquerda ou direita para mudar de aba.
 
-**Tudo começa desativado.** Cada fonte e cada interruptor em Settings está desativado na primeira vez que você o abre, e o aplicativo não entra online até que você inicie uma pesquisa ou pressione *Check for updates* (L2). O tema segue a configuração clara/escura do seu dispositivo até que você escolha um.
+**Tudo começa desligado.** Toda fonte e toda chave em Configurações está desligada na primeira vez que você abre o app, **Internet** começa desligado e **Quem responde ✨** começa em **Desligado**, e o app não vai online até você ligar Internet e iniciar uma busca, ou pressionar *Verificar atualizações*. O tema segue a configuração de claro / escuro do seu dispositivo até você escolher um.
 
 ## Baixar e executar
 
 ### Windows 10 / 11 (64-bit)
-1. Baixe **`aGoldenReaction.exe`** da [última versão](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/latest).
-2. Execute-o. Nada para instalar.
-3. O arquivo não é assinado digitalmente (isso custa dinheiro todo ano), então o Windows pode exibir *"O Windows protegeu seu PC"*: clique em **Mais informações → Executar de qualquer forma**. Para ter certeza de que o arquivo realmente foi construído a partir deste código, veja [Verificando por conta própria](#checking-it-yourself).
+1. Baixe **`aGoldenReaction.exe`** do [último lançamento](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/latest).
+2. Execute-o. Nada a instalar.
+3. O arquivo não possui assinatura de código (isso custa dinheiro todo ano), então o Windows pode exibir *"O Windows protegeu seu PC"*: clique em **Mais informações → Executar mesmo assim**. Para ter certeza de que o arquivo foi realmente compilado a partir deste código, veja [Verificando por conta própria](#checking-it-yourself).
 
 ### Linux (64-bit)
 1. Baixe **`aGoldenReaction.AppImage`** da [última versão](https://github.com/SirGoldenTaco/agoldenreaction-public/releases/latest).
-2. Torne-o executável: clique com o botão direito → Propriedades → *Permitir executar o arquivo como programa*, ou `chmod +x aGoldenReaction.AppImage`.
-3. Abra-o. Nada para instalar, sem direitos de administrador. Se não abrir, inicie-o a partir de um terminal para ver o motivo; alguns sistemas precisam do FUSE 2 para AppImages (Ubuntu 24.04 ou mais recente: `sudo apt install libfuse2t64`).
+2. Torne-o executável: clique com o botão direito → Propriedades → *Permitir executar arquivo como programa*, ou `chmod +x aGoldenReaction.AppImage`.
+3. Abra-o. Nada para instalar, sem privilégios de administrador. Se não abrir, inicie-o a partir de um terminal para ver o motivo; alguns sistemas precisam do FUSE 2 para AppImages (Ubuntu 24.04 ou mais novo: `sudo apt install libfuse2t64`).
 
-Ainda não há versão para Android. Ou instale-o a partir do [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) quando ele listar o aplicativo.
+Ainda não há versão para Android. Ou instale-a do [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) assim que ela for listada.
 
-O arquivo .exe e o AppImage são executados de qualquer pasta que você os coloque e podem ser movidos a qualquer momento: o que o aplicativo mantém está em
-sua própria pasta (veja [Onde ele guarda as coisas](#where-it-keeps-things)), nunca ao lado dele.
+O .exe e o AppImage funcionam de qualquer pasta onde você os colocar, e você pode movê-los a qualquer momento: o que o app mantém fica
+na própria pasta dele (veja [Onde ele guarda as coisas](#where-it-keeps-things)), nunca ao lado dela.
 
 ## Onde ele guarda as coisas
 
-- **Windows:** tudo que o app guarda está em uma pasta da sua conta Windows, `C:\Users\<you>\aGolden\aGoldenReaction`:
-  `Settings` (suas configurações, Favoritos, respostas salvas do Claude, suas chaves se você as adicionar; suas buscas apenas se você ativar isso), `Files` (o que você salva, a menos que escolha outra pasta) e, se o app precisar de um programa auxiliar, `bin` (verificado com seu
-  SHA-256 antes de cada inicialização; nada é executado de uma pasta temporária). Somente sua conta pode abri-la, então cada conta
-  em um PC compartilhado tem a sua própria.
+- **Windows:** tudo que o app guarda fica em uma única pasta da sua conta do Windows, `C:\Users\<you>\aGolden\aGoldenReaction`:
+  `Settings` (suas configurações, Favoritos, as respostas guardadas pela IA, suas chaves se você adicioná-las, criptografadas, e `logs` com seus próprios erros; suas buscas apenas se você ativar isso), `Files` (o que você salva, a menos que escolha outra pasta), `Backups` (apenas se você ativar Backup) e, se o app precisar de um programa auxiliar, `bin` (verificado contra seu
+  SHA-256 antes de cada inicialização; nada é executado de uma pasta temporária). Apenas sua conta pode abri-la, então cada conta
+  em um PC compartilhado tem a sua.
 - **Linux:** o mesmo, em `~/aGolden/aGoldenReaction`.
 - **O .exe (ou AppImage) pode ficar em qualquer pasta** e você pode movê-lo a qualquer momento: nada depende de onde ele está. Ele nunca
   se move sozinho.
 - **Vindo de uma versão anterior:** suas configurações são movidas para cá uma vez de `%APPDATA%\aGoldenReaction` (Linux `~/.config/aGoldenReaction`);
-  a pasta antiga é removida somente após a cópia ser verificada. Uma pasta de arquivos que uma versão anterior usava e que ainda contém
-  arquivos continua sendo usada (nada se move sozinho).
-- **Chaves (suas chaves Claude, Klipy e GIPHY) são guardadas criptografadas:** no Windows com a própria proteção do Windows para sua conta (DPAPI), no Linux no
-  gerenciador de chaves do sistema (sem um gerenciador de chaves: apenas enquanto o app estiver rodando, então você a digitará novamente na próxima vez).
-  Uma chave de uma versão anterior que estava em texto simples é criptografada na primeira vez que é lida.
+  a pasta antiga é removida apenas depois que a cópia é verificada. Uma pasta de arquivos usada por uma versão anterior que ainda contém
+  arquivos continua sendo usada (nada se move sozinho). Uma chave Claude de uma versão anterior não é transferida: adicione-a novamente em Configurações → AI/Internet.
+- **Chaves e senhas (suas chaves de IA, suas chaves Klipy e GIPHY, e as senhas WebDAV e Backup) são mantidas criptografadas:** no Windows com a própria proteção do Windows para sua conta (DPAPI), no Linux no
+  cofre de chaves do sistema (sem cofre de chaves: apenas enquanto o app está em execução, então você insere novamente na próxima vez).
+  Uma que uma versão anterior mantinha em texto puro é criptografada na primeira vez que é lida.
+- **A IA começa em Off e a Internet começa desligada.** Até que você escolha uma IA em Configurações → AI/Internet, nenhum botão ✦ aparece em lugar nenhum do app e nada é enviado para uma IA.
 
-**Configurações → Alterar…** escolhe outra pasta; **Usar o padrão** retorna. Quando você a altera, o app pergunta se deve mover o que já foi salvo: nada é movido de uma pasta que você escolheu (apenas de sua própria pasta Files); qualquer outra coisa nessa pasta permanece, e se não houver nada próprio, nada é perguntado. Configurações → **Pasta deste app** → **Abrir** mostra onde o app está.
+**Configurações → Change…** escolhe outra pasta; **Use the default** volta. Quando você altera, o app pergunta se deve mover o que já está salvo: nada se move de uma pasta que você escolheu (apenas da própria pasta Files); qualquer outra coisa nessa pasta permanece, e se não houver nada próprio, nada é perguntado. Configurações → **This app's folder** → **Open** mostra a pasta onde ele guarda tudo, e **Where the app is** → **Show** mostra o próprio .exe (AppImage). **Move…** coloca o .exe (AppImage) em uma pasta que você escolhe, depois de perguntar: Iniciar com o Windows e seus atalhos para ele o seguem, o app reinicia de lá e a cópia antiga é excluída. Nada mais se move.
 
-## O que ele afeta no seu PC
+## No que ele mexe no seu PC
 
 ### Windows
 | | |
 |---|---|
-| **Reads** | Nada dos seus dados fora de suas próprias configurações. |
-| **Notes from aGoldenHub** | Enquanto o app está rodando, ele verifica cerca de duas vezes por segundo por dois pequenos arquivos de nota em sua própria pasta `Settings`: `quit.txt`, deixado por [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) antes de atualizar, desinstalar ou fechar o app, ou por uma segunda cópia deste app quando você escolhe **Force close** (a cópia aberta então fecha normalmente), e `raise.txt`, deixado por aGoldenHub quando você clica no app lá enquanto ele já está aberto (ele vem para a frente). O app exclui a nota e não lê nada dela; ele também exclui um arquivo restante quando inicia. Nada é enviado online. |
-| **Writes** | `C:\Users\<you>\aGolden\aGoldenReaction\Settings` (configurações, Favoritos, suas chaves se você as adicionar, respostas mantidas do Claude; suas buscas apenas se você ativar isso) e o que você salva em `C:\Users\<you>\aGolden\aGoldenReaction\Files` (ou a pasta que você escolher). Enquanto uma atualização que você escolheu instala: o novo `.exe` ao lado do antigo, trocado no lugar. |
-| **Changes to Windows** | Apenas se você ativar *Start with Windows*: uma entrada na lista de inicialização do seu usuário (Gerenciador de Tarefas → Aplicativos de inicialização), removida quando você desativar. |
-| **Administrator rights** | Nunca solicitado. |
+| **Reads** | Suas próprias configurações. **My folder**, apenas se você escolher uma: os nomes e tamanhos das imagens e GIFs nela (três níveis de profundidade), e aqueles cujos nomes correspondem às suas palavras, para exibi-los. Nada nela é alterado. O **start setup** procura a aparência salva (`Settings\look.json`: tema, idioma, barra aGoldenHub, alternadores de Janela) de outros aplicativos aGolden em `C:\Users\<you>\aGolden`, para oferecer **Bring settings from another aGolden app**; nada mais deles é lido. |
+| **Notes from aGoldenHub** | Enquanto o aplicativo está em execução, ele procura cerca de duas vezes por segundo por dois pequenos arquivos de nota na sua própria pasta `Settings`: `quit.txt`, deixado por [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) antes de atualizar, desinstalar ou fechar o aplicativo, ou por uma segunda cópia deste aplicativo quando você escolher seu **Force close** (a cópia aberta então sai da maneira normal), e `raise.txt`, deixado por aGoldenHub quando você clica no aplicativo lá enquanto ele já está aberto (ele vem para a frente). O aplicativo exclui a nota e não lê nada dela; ele também exclui uma nota remanescente quando inicia. Nada vai para a internet. |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenReaction\Settings` (configurações, Favoritos, suas chaves se você adicioná-las, as respostas mantidas da IA, seu log de erros em `logs`, e `look.json` com seu tema, idioma, barra aGoldenHub e alternadores de Janela para o start setup de outro aplicativo aGolden; suas buscas apenas se você ativar isso) e o que você salva em `C:\Users\<you>\aGolden\aGoldenReaction\Files` (ou a pasta que você escolher). Backup, apenas se você ativar: suas cópias em `Backups` e nos locais que você escolheu. Para **Copiar para o Discord** e arrastar um para fora: uma cópia daquele arquivo específico na sua pasta temporária (`%TEMP%\aGoldenReaction`), removida após dois dias. Enquanto uma atualização que você escolheu instala: o novo `.exe` ao lado do antigo, trocado no lugar. |
+| **Changes to Windows** | Apenas se você ativar *Start with Windows*: uma entrada na lista de inicialização do seu usuário (Gerenciador de Tarefas → Aplicativos de inicialização), removida quando você desativa. Apenas se você pressionar **Move…** (Onde o aplicativo está): seus atalhos para o .exe (Área de Trabalho, menu Iniciar, barra de tarefas) são apontados para o novo local. |
+| **Administrator rights** | Nunca solicitadas. |
 
 ### Linux
 | | |
 |---|---|
-| **Reads** | Nada dos seus dados fora de suas próprias configurações. |
-| **Writes** | `~/aGolden/aGoldenReaction/Settings` (configurações, Favoritos, suas chaves se você as adicionar, respostas salvas do Claude; suas pesquisas apenas se você ativar) e o que você salva em `~/aGolden/aGoldenReaction/Files` (ou a pasta que você escolher). Durante uma atualização que você escolher: o novo `.AppImage` é baixado ao lado do que você está executando e o substitui. |
-| **Changes to your system** | Apenas se você ativar *Iniciar quando eu fizer login*: um arquivo em `~/.config/autostart`, removido quando você desativar. |
-| **Administrator rights** | Nunca solicitado. |
+| **Reads** | Suas próprias configurações. **My folder**, apenas se você escolher uma (como no Windows). O **start setup** procura o visual salvo (`Settings/look.json`) de outros aplicativos aGolden em `~/aGolden`, para oferecer **Bring settings from another aGolden app**; nada mais deles é lido. |
+| **Writes** | `~/aGolden/aGoldenReaction/Settings` (configurações, Favoritos, suas chaves se você adicioná-las, as respostas mantidas da IA, seu log de erros em `logs` e `look.json`; suas buscas apenas se você ativar isso) e o que você salvar em `~/aGolden/aGoldenReaction/Files` (ou a pasta que você escolher). Backup, apenas se você ativar: suas cópias em `Backups` e nos locais que você escolheu. Para **Copiar para o Discord** e arrastar um para fora: uma cópia daquele arquivo específico na pasta temporária (`/tmp/aGoldenReaction` na maioria dos sistemas), removida após dois dias. Enquanto uma atualização que você escolheu é instalada: o novo `.AppImage` é baixado ao lado do que você está executando e renomeado sobre ele. |
+| **Changes to your system** | Apenas se você ativar *Start when I sign in*: um arquivo em `~/.config/autostart`, removido quando você desativa (**Move…** aponta para o novo local). |
+| **Administrator rights** | Nunca solicitados. |
 
 ## O que ele envia pela internet
 
-**Por si só:** nada. Nada é carregado da internet quando ele abre (o corretor ortográfico está desligado). Ele só verifica se há atualizações quando você pressiona *Verificar atualizações*, ou toda vez que ele abre se você ativar *Verificar atualizações ao abrir o aplicativo*. Ele nunca instala sozinho: você pressiona Atualizar, a menos que você ative *Instalar imediatamente quando eu pressionar Verificar atualizações* (então uma verificação que você inicia instala o que encontra).
+**Por si só:** nada. Nada é carregado da internet quando ele abre (o corretor ortográfico está desligado). Ele só verifica atualizações quando você pressiona *Verificar atualizações*, ou a cada abertura se você ativar *Verificar atualizações ao abrir o app*. Ele nunca instala por conta própria: você pressiona Atualizar, a menos que ative *Instalar imediatamente quando eu pressionar Verificar atualizações* (nesse caso, uma verificação que você inicia instala o que encontrar).
 
-Tudo o mais acontece apenas quando você usa o recurso:
+**Internet** (Configurações → AI/Internet) começa desligada: enquanto estiver desligada, nada abaixo vai para a internet (apenas verificações de atualização, que têm seus próprios interruptores, e uma IA **On this PC (Ollama)**, que nunca sai do seu computador). Tudo o mais acontece apenas quando Internet está ligada e você usa o recurso:
 
-- **Uma pesquisa** (apenas quando você inicia uma): **suas palavras** vão para as fontes que você ativou: `tenor.com` (sua página de pesquisa), `www.bing.com` (Bing Imagens), `www.reddit.com`, `api.klipy.com` (com sua chave Klipy), `api.giphy.com` (com sua chave GIPHY). Os GIFs e imagens que eles respondem são carregados de onde estão. Esses sites veem seu endereço IP, como em qualquer pesquisa. As solicitações ao Reddit dizem que vêm de aGoldenReaction; os outros usam um nome de navegador normal.
-- **Claude (opcional, desligado):** apenas se você o ativar e adicionar sua chave: suas palavras e pequenos quadros estáticos de até 40 candidatos vão para `api.anthropic.com`.
-- **Copiar para Discord / Salvar:** baixa aquele GIF ou imagem de onde está.
-- **Verificações de atualização:** `github.com`: onde o endereço do "último lançamento" deste repositório aponta (essa é a versão mais recente) e o link de download simples do arquivo quando você pressiona Atualizar. O GitHub não conta nenhum dos dois contra seu limite de hora em hora; se algum dia disser "muitos", o aplicativo informa a você o horário para tentar novamente.
-- **Abrir a página:** abre-a em seu navegador, apenas quando você clica nela.
+- **Uma busca** (apenas quando você inicia uma): **suas palavras** vão para as fontes que você ativou: `tenor.com` (sua página de busca), `www.bing.com` (Bing Images), `www.reddit.com`, `api.klipy.com` (com sua chave Klipy), `api.giphy.com` (com sua chave GIPHY). Os GIFs e imagens que eles respondem são carregados de onde estão. Esses sites veem seu endereço IP, como em qualquer busca. As requisições ao Reddit dizem que vêm de aGoldenReaction; os outros usam um nome de navegador normal.
+- **✦ Busca IA** (apenas se você escolher uma IA em Configurações → AI/Internet, que começa em Off, e ativar ✦ Busca IA): suas palavras, e pequenos quadros estáticos de até 40 candidatos, vão para a IA que você escolheu, com sua chave. **Claude:** `api.anthropic.com`; **OpenRouter:** `openrouter.ai`; **Outro serviço:** o endereço que você digitou; **On this PC (Ollama):** `127.0.0.1:11434`, que nunca sai do seu computador. Com várias marcadas, cada busca pergunta qual delas responde.
+- **Copiar para o Discord / Salvar / arrastar um para fora:** baixa aquele GIF ou imagem de onde está (um aberto é buscado um momento depois de você abri-lo, para que possa ser arrastado). Com **Reduzir para o Discord** ligado, um arquivo acima do limite é a cópia mais leve do mesmo site.
+- **WebDAV / Nextcloud**, apenas se você ativou Backup com um local WebDAV e Internet está ligada: a cópia de backup, para o endereço que você digitou, com o nome de usuário e a senha que você forneceu.
+- **Verificações de atualização:** `github.com`: para onde o endereço de "última liberação" deste repositório aponta (essa é a versão mais recente), e o link de download simples do arquivo quando você pressiona Atualizar. O GitHub não conta nenhum dos dois contra seu limite horário; se ele disser "muitas requisições", o app informa a hora para tentar novamente.
+- **Abrir a página:** abre-a no seu navegador, apenas quando você clica nela.
 
-- **O cartão e a barra aGoldenHub** (Configurações → aGoldenHub): o cartão mostra um dos outros aplicativos públicos aGolden, com um link para [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Mostrar a barra aGoldenHub na parte inferior do aplicativo** (desligada por padrão) adiciona uma barra que passa por eles. Ambos são links simples: nada é carregado ou enviado até que você clique em um.
+- **O cartão e a barra do aGoldenHub** (Configurações → aGoldenHub): o cartão exibe um dos outros aplicativos públicos da aGolden, com um link para
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Mostrar a barra do aGoldenHub na parte inferior do aplicativo** (desativada inicialmente) adiciona uma barra que percorre esses aplicativos. Ambos são
+  links simples: nada é carregado ou enviado até você clicar em um deles.
 
-Esta é a lista completa de endereços no código. Não há conta, sem anúncios, sem análise e sem servidor de registro. Uma chave da API Claude, se você adicionar uma, permanece em seu dispositivo e vai apenas para `api.anthropic.com` (cada pesquisa custa um pouco em sua própria conta do Console Claude).
+Essa é a lista completa de endereços no código. Não há conta, anúncios, análise de dados nem servidor de logs: o log de erros permanece no seu computador. Uma chave de IA, se você adicionar uma, permanece no seu dispositivo e é enviada apenas para o serviço ao qual pertence (com uma chave paga, cada pesquisa custa um pouco na sua própria conta lá).
 
 ## Pop-ups e janelas de comando
 
-Toda pergunta e mensagem é uma pop-up própria do app, com sua própria aparência. Uma janela de comando aparece apenas em dois casos, e uma pop-up interna avisa antes, explicando o que faz: durante a instalação de uma atualização (**Atualizar para v…**, **Forçar atualização**, ou **Instalar agora ao pressionar Verificar atualizações**: o prompt de comando do Windows espera o app fechar, coloca a nova versão no lugar do .exe antigo, abre o app novamente e se fecha), e para **Restaurar o app** / **Desinstalar** na Zona de Perigo (ele finaliza o trabalho assim que o app fechar).
+Cada pergunta e mensagem é um pop-up próprio do aplicativo, com seu próprio visual. Uma janela de comando só aparece em dois casos, e um pop-up do próprio aplicativo avisa antes, explicando o que ele faz: durante a instalação de uma atualização (**Atualizar para v…**, **Forçar atualização** ou **Instalar imediatamente quando eu pressionar Verificar atualizações**: o próprio prompt de comando do Windows espera o aplicativo fechar, coloca a nova versão no lugar do antigo .exe, abre o aplicativo novamente e fecha a si mesmo) e para **Redefinir o aplicativo** / **Desinstalar** na Zona de Perigo (ele conclui o trabalho depois que o aplicativo tiver fechado).
 
-**Forçar fechamento** (oferecido quando você abre uma segunda cópia enquanto uma já está aberta): se a cópia aberta estiver rodando como administrador e o Windows se recusar a fechá-la, uma pop-up informa isso e pergunta primeiro. Somente após **Sim** o app inicia o Windows PowerShell uma vez, sem janela, para pedir ao Windows direitos de administrador (o Windows exibe sua própria pergunta) e fechar essa cópia; nada mais é executado. **Não** deixa tudo como está.
+**Forçar fechamento** (oferecido quando você abre uma segunda cópia enquanto uma já está aberta): se a cópia aberta estiver executando como administrador e o Windows se recusar a fechá-la, uma janela pop-up informará isso e fará a pergunta primeiro. Somente após **Sim** o aplicativo inicia o Windows PowerShell uma vez, sem uma janela, para solicitar ao Windows direitos de administrador (o Windows exibe sua própria pergunta) e fechar aquela cópia; nada mais é executado. **Não** deixa tudo como está.
 
-A pergunta **Sair…?** (exibida quando **Perguntar antes de sair** está ativada) tem uma caixa **Não perguntar novamente**: marcar essa caixa e pressionar **Sair** desativa **Perguntar antes de sair**, e as Configurações a reativam. Nenhuma outra pop-up tem essa caixa; a Zona de Perigo e qualquer coisa que mova ou exclua arquivos perguntam sempre.
+Desativar a **Internet** ou definir a IA como **Desativada** primeiro exibe uma janela pop-up com tudo o que é interrompido neste aplicativo. **Mover…** (Onde o aplicativo está) pergunta primeiro, mostrando de onde para onde.
 
-## Verificando por si mesmo
+A pergunta **Sair …?** (exibida quando **Perguntar antes de sair** está ativado) tem uma caixa **Não perguntar novamente**: marcá-la e pressionar **Sair** desativa **Perguntar antes de sair**, e Configurações a reativa. Nenhum outro pop-up tem essa caixa; a Zona de perigo e qualquer coisa que mova ou exclua arquivos perguntam sempre.
 
-- **O código:** tudo que o app executa está neste repositório (`desktop/` e `web/`).
-- **Construído pelo GitHub:** cada lançamento é feito pelo GitHub Actions a partir deste código ([`.github/workflows/build.yml`](.github/workflows/build.yml)), nas próprias máquinas do GitHub (Windows e Linux); nada é enviado manualmente. Cada lançamento nomeia o commit e vincula ao build exato.
+## Verifique você mesmo
+
+- **O código:** tudo o que o app executa está neste repositório (`desktop/` e `web/`).
+- **Construído pelo GitHub:** cada release é feita pelo GitHub Actions a partir deste código ([`.github/workflows/build.yml`](.github/workflows/build.yml)), nas próprias máquinas do GitHub (Windows e Linux); nada é enviado manualmente. Cada release nomeia o commit e faz link para o build exato.
 - **Atestações assinadas:** o GitHub assina um registro de qual build gerou cada arquivo. Com o [GitHub CLI](https://cli.github.com):
 
   ```
@@ -139,8 +156,8 @@ A pergunta **Sair…?** (exibida quando **Perguntar antes de sair** está ativad
   gh attestation verify aGoldenReaction.AppImage -R SirGoldenTaco/agoldenreaction-public
   ```
 
-- **SHA-256 e VirusTotal:** cada lançamento lista o SHA-256 de cada arquivo e vincula a análise do VirusTotal (aproximadamente 70 mecanismos antivírus).
-- **Sem servidor de logs:** o aplicativo não possui endereço para enviar logs ou relatórios.
+- **SHA-256 and VirusTotal:** cada release lista o SHA-256 de cada arquivo e vincula seu scan no VirusTotal (cerca de 70 motores de antivírus).
+- **Sem servidor de logs:** o app não possui nenhum endereço para enviar logs ou relatórios.
 - **Compile você mesmo:** faça um fork do repositório e execute o workflow *Build apps*, ou no seu PC (Node.js 22):
 
   ```
@@ -150,44 +167,44 @@ A pergunta **Sair…?** (exibida quando **Perguntar antes de sair** está ativad
   npm run dist:linux    (Linux)
   ```
 
-## Removing it
+## Removendo-o
 
-> ⚠️ **Restaurar o app** e **Desinstalar** não podem ser desfeitos: eles excluem seus Favoritos, suas chaves e suas pesquisas memorizadas, com suas configurações. **Arquivos que você salvou permanecem** a menos que você marque a caixa abaixo.
+> ⚠️ **Reset the app** e **Uninstall** não podem ser desfeitos: eles apagam seus Favoritos, suas chaves e suas buscas lembradas, junto com suas configurações e seu log de erros. **Os arquivos que você salvou permanecem**, a menos que você marque a caixa abaixo, assim como as cópias do Backup (`Backups`, e os locais que você escolheu): exclua-os você mesmo se quiser que desapareçam.
 
-**No app:** Configurações → **Zona de Perigo** (vermelho escuro, recolhido até que você o abra). Pressione um botão 3 vezes, então o app
-pergunta mais uma vez e mostra exatamente o que vai e o que permanece; nada acontece a menos que você diga Sim.
+**Do aplicativo:** Configurações → **Danger zone** (vermelho escuro, recolhido até você abrir). Pressione um botão 3 vezes, então o aplicativo
+pergunta uma última vez e mostra exatamente o que vai e o que fica; nada acontece a menos que você diga Sim.
 
-- **Restaurar o app** esvazia sua pasta `Settings` e a abre novamente.
-- **Desinstalar** remove suas pastas `Settings` e `bin`, seus atalhos e ao iniciar com o Windows (Linux: no login), então informa
-  onde o .exe está (ele também é excluído apenas quando estiver dentro da pasta do app; caso contrário, exclua-o você mesmo).
-  **Arquivos que você salvou permanecem**, a menos que você marque **Também excluir meus arquivos salvos (N arquivos, X MB)** (desmarcado por padrão). Uma pasta que
-  você escolheu permanece sempre. A pasta do app só é excluída se não houver nada nela.
+- **Reset the app** esvazia sua pasta `Settings` e abre-a novamente.
+- **Uninstall** remove suas pastas `Settings` e `bin`, seus atalhos e o início com o Windows (Linux: ao fazer login), então informa
+  onde o .exe está (ele também é excluído apenas quando está dentro da pasta do aplicativo; caso contrário, exclua-o você mesmo).
+  **Os arquivos que você salvou permanecem**, a menos que você marque **Also delete my saved files (N files, X MB)** (desmarcado inicialmente). Uma pasta que
+  você escolheu você mesmo sempre permanece. A pasta do aplicativo é removida apenas se nada ficar nela.
 
 **Manualmente:**
 
-**Windows:** Feche-o (também da bandeja) e exclua `aGoldenReaction.exe` onde quer que você o tenha colocado, então `C:\Users\<you>\aGolden\aGoldenReaction`
-(sua pasta `Files` contém o que você salvou: mantenha-a se quiser). Se você ativou *Iniciar com o Windows*, desative-o primeiro.
+**Windows:** Feche-o (também da bandeja) e exclua `aGoldenReaction.exe` onde você o colocou, depois `C:\Users\<you>\aGolden\aGoldenReaction`
+(sua pasta `Files` contém o que você salvou: mantenha-a se quiser). Se você ativou *Start with Windows*, desative-o primeiro.
 
-**Linux:** Feche-o (também da bandeja) e exclua `aGoldenReaction.AppImage`, então `~/aGolden/aGoldenReaction`. Se você ativou *Iniciar quando eu fizer login*,
-desative-o primeiro (ou exclua seu arquivo em `~/.config/autostart`). Uma chave mantida no seu gerenciador de chaves do sistema permanece lá até que você a remova
-com o app gerenciador de chaves da sua área de trabalho.
+**Linux:** Feche-o (também da bandeja) e exclua `aGoldenReaction.AppImage`, depois `~/aGolden/aGoldenReaction`. Se você ativou *Start when I sign in*,
+desative-o primeiro (ou exclua seu arquivo em `~/.config/autostart`). Uma chave mantida em seu keyring do sistema permanece lá até que você a remova
+com o aplicativo de keyring da sua área de trabalho.
 
-## Notes
+## Observações
 
-- Windows 10 / 11 (64-bit) e Linux (64-bit). Sem versão Android ainda.
-- As fontes têm seus próprios termos de uso; o app abre suas páginas de pesquisa normais (ou sua API com sua própria chave), da mesma forma que você faria. Um site que altera suas páginas pode interromper essa fonte até que o app seja atualizado.
-- Chaves que você adiciona (Claude, Klipy, GIPHY) permanecem no seu dispositivo e vão apenas para o serviço deles.
-- Um projeto pessoal, fornecido como está, sem garantia.
-- Encontrou um bug? [Abrir uma issue](../../issues/new/choose) (mantenha detalhes pessoais fora dele). Um problema de segurança? Veja [SECURITY.md](.github/SECURITY.md).
+- Windows 10 / 11 (64 bits) e Linux (64 bits). Ainda não há versão para Android.
+- As fontes possuem seus próprios termos de uso; o app abre as páginas de busca normais delas (ou sua API com a sua própria chave), da mesma forma que você faria. Um site que altere suas páginas pode interromper essa fonte até que o app seja atualizado.
+- As chaves que você adicionar (suas chaves de IA, Klipy, GIPHY) permanecem no seu dispositivo e são enviadas apenas para o serviço correspondente.
+- Um projeto de hobby, fornecido como está, sem garantia.
+- Encontrou um bug? [Abra uma issue](../../issues/new/choose) (não inclua dados pessoais nela). Um problema de segurança? Veja [SECURITY.md](.github/SECURITY.md).
 
 ## O que mudou
 
 Veja [CHANGELOG.md](CHANGELOG.md). Cada lançamento também lista os arquivos alterados desde o anterior, com um link para a comparação linha a linha.
 
-## Licence
+## Licença
 
 [MIT](LICENSE).
 
-## About
+## Sobre
 
 Encontre GIFs e imagens de reação rapidamente, mantenha favoritos e cole-os no Discord. Windows e Linux. Sem conta, sem rastreamento.

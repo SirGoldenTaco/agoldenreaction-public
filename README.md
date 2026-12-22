@@ -33,22 +33,32 @@ time: a menu you can fold, with a search box, each language written in its own n
 
 ## First start
 
-The first time you open it (and once after an update), a short **Start setup** goes through every setting, one screen at a time. Nothing changes unless you change it; **Skip the start setup** leaves everything as it is, and Settings → Start setup → **Run the start setup again** shows it again. **Ask before quitting** (Settings, off) makes the X and Quit ask first.
+The first time you open it (and once after an update), a short **Start setup** goes through the settings: a path of steps you can jump along, each step's settings as large cards, with what you changed and **Undo** beside them, and Back and Next always in view. Nothing changes unless you change it; **Skip the start setup** leaves everything as it is, and Settings → Start setup → **Run the start setup again** shows it again. **Bring settings from another aGolden app** (off at first, shown only when another aGolden app on this computer has saved its look) copies that app's theme, language, aGoldenHub bar and Window switches; nothing leaves the computer. **Ask before quitting** (Settings, off) makes the X and Quit ask first.
+
+To search, switch on at least one source (**Settings → Sources**) and **Internet** (**Settings → AI/Internet**): both start off.
 
 ## What it does
 
 - **Search in your own words** ("surprised pikachu", "me when the build finally passes"), for GIFs, pictures or both.
 - **Sources you choose:** **Tenor**, **the web** (Bing Images), **Reddit** (r/reactiongifs, r/reactionpics, r/HighQualityGifs), and **Klipy** or **GIPHY** with your own free key. **None is on at first**: pick them in *Settings → Sources*.
+- **My folder (optional, off):** a folder of your own reaction pictures and GIFs (Settings → Sources, three levels deep). The ones whose file name matches your words show under *From my folder*. Nothing in it is changed or sent anywhere.
 - **Safe search:** adult results stay out unless you turn on *Show adult results* (off).
-- **Claude (optional, off):** with your own Claude API key, Claude turns what you describe into the right searches and meme names, then looks at the candidates and puts the real matches first. You pay Anthropic for it, per search. Its answers are kept a week on this device, so the same search again costs nothing (*Forget Claude's kept answers* clears them).
-- **AI stays out of sight until you want it.** Settings → **Show AI features** starts off: until you turn it on, nothing about AI shows anywhere in the app, every AI setting is off, and nothing is ever sent to an AI.
+- **Internet (Settings → AI/Internet, off at first):** while it's off, nothing in the app goes online except update checks (they have their own switches), so a search needs it on. Turning it off first shows what stops.
+- **✦ AI search (optional, AI starts at Off):** in **Settings → AI/Internet → Who answers ✨**, pick **Claude** (your own key), **OpenRouter** (your own key), **Other service** (an OpenAI-compatible address and key you type) or **On this PC (Ollama)** (nothing leaves your computer), then turn on **✦ AI search**. The AI turns what you describe into the right searches and meme names, then looks at the candidates and puts the real matches first, with a few words on why. With a paid service you pay that service, per search. Several can be ticked: then each search asks which one answers. Its answers are kept a week on this device, so the same search again costs nothing (*Forget the AI's kept answers* clears them). While AI is at Off, no ✦ button shows and nothing is ever sent to an AI.
+- **Opening one** shows it beside the results with its buttons: ← → go to the one before or after, Enter copies it for Discord, and you can drag the picture straight into Discord. **More like this** searches from its name. **Quick moods** (Settings → Search, off) adds one-press searches under the search box (Yes, No, Laugh, Shocked…).
 - **Then:** **Copy for Discord** puts the file itself on the clipboard (Ctrl+V in Discord uploads it, still animated; on Linux this needs `wl-clipboard` or `xclip`, otherwise its link is copied and the app says so). **Save** it, keep it in **Favorites** (✕ removes one), or **Copy link**.
+- **Discord's upload limit** (Settings → Discord: 10, 50 or 500 MB, 10 at first): an open GIF says whether it fits, **Fits Discord** leaves out the ones known to be too heavy, and **Shrink for Discord** (off) copies the lighter copy the site offers (Tenor, Klipy and GIPHY have one), or the link when there is none. The app does not re-encode GIFs.
+- **Favorites as shelves:** one per collection you make, with tags and a search across names, tags and collections. **Count the favorites I use** (Settings → Favorites, off) adds the Most used and Recently used shelves; it counts on this device only (*Forget the counts* clears them).
 - **Remember my searches (optional, off):** your last searches under the search box, on this device only (✕ forgets one, Clear all forgets them all). Off: nothing is kept after a search. Turning it off asks whether to forget the ones kept.
 - **Play GIFs in the results (optional, off):** off, results are still pictures until you point at one (less data). A GIF or picture that can't be loaded says *Couldn't load*.
-- **Updates:** *Check for updates* (the button at the top). *Check for updates when the app opens* and *Install right away when I press Check for updates* (Settings → Updates) are optional (off).
-- **Your look:** Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
+- **Updates:** *Check for updates* (the button at the top) opens a screen with each step; what's happening now stays at the top. *Check for updates when the app opens*, *Install right away when I press Check for updates* and *Close the update screen by itself* (Settings → Updates) are optional (off). An update download that is cut off, isn't a program, or doesn't fit on a full disk is refused and says why.
+- **Backup (optional, off):** the save icon next to Settings. A copy of the app's settings (your keys only in a copy locked with a password) goes to the places you pick: **a folder** (OneDrive, Google Drive or Dropbox folders work too), **a USB key** (copied when it's plugged in) or **WebDAV / Nextcloud** (only while Internet is on), each change, once a day or only when you press. **Lock with a password** encrypts the copy (AES-256-GCM, key from your password with scrypt); **Compare** shows what a copy would change and **Bring back** restores it. Copies are kept in `C:\Users\<you>\aGolden\aGoldenReaction\Backups` (Linux `~/aGolden/aGoldenReaction/Backups`) and the places you picked.
+- **Logs:** the app keeps a short list of its own errors on this computer only (`Settings\logs\errors.txt`, at most 512 KB, one older file kept; Reset empties it). Nothing is sent. **Export my logs** (Settings → Logs) saves a copy with personal details taken out first (your user name, this computer's name, your home folder, e-mail and internet addresses, keys) and shows it before you save it.
+- **Your look:** the same look as the other aGolden apps: the tabs as one row of joined buttons in the top row, Settings on the right. On a wide window Settings is a board: every group a card in 2 or 3 columns, one search on top (it also finds near matches), Updates and the Danger zone across the bottom. **Where the app is** shows the .exe (AppImage) with **Show** and **Move…** (Start with Windows and the shortcuts follow it). Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
+- **Big text and narrow windows:** text size is the window's real zoom; the top row stays one row (the app's own things shorten first, then Check for updates and Settings become icons), and pop-ups, messages and Settings stay inside the window.
+- **Touch screens:** swipe left or right to change tabs.
 
-**Everything starts off.** Every source and every switch in Settings is off the first time you open it, and the app doesn't go online until you start a search or press *Check for updates*. The theme follows your device's light / dark setting until you pick one.
+**Everything starts off.** Every source and every switch in Settings is off the first time you open it, **Internet** starts off and **Who answers ✨** starts at **Off**, and the app doesn't go online until you turn on Internet and start a search, or press *Check for updates*. The theme follows your device's light / dark setting until you pick one.
 
 ## Download and run
 
@@ -70,7 +80,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 ## Where it keeps things
 
 - **Windows:** everything the app keeps is in one folder of your own Windows account, `C:\Users\<you>\aGolden\aGoldenReaction`:
-  `Settings` (its settings, Favorites, Claude's kept answers, your keys if you add them; your searches only if you turn that on), `Files` (what you save, unless you pick another folder) and, if the app needs a helper program, `bin` (checked against its
+  `Settings` (its settings, Favorites, the AI's kept answers, your keys if you add them, encrypted, and `logs` with its own errors; your searches only if you turn that on), `Files` (what you save, unless you pick another folder), `Backups` (only if you turn on Backup) and, if the app needs a helper program, `bin` (checked against its
   SHA-256 before every start; nothing is run from a temporary folder). Only your account can open it, so each account
   on a shared PC has its own.
 - **Linux:** the same, in `~/aGolden/aGoldenReaction`.
@@ -78,41 +88,43 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
   moves by itself.
 - **Coming from an earlier version:** its settings are moved here once from `%APPDATA%\aGoldenReaction` (Linux `~/.config/aGoldenReaction`);
   the old folder is removed only after the copy is checked. A files folder an earlier version used that still holds
-  files keeps being used (nothing moves by itself).
-- **Keys (your Claude, Klipy and GIPHY keys) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
+  files keeps being used (nothing moves by itself). A Claude key from an earlier version isn't carried over: add it again in Settings → AI/Internet.
+- **Keys and passwords (your AI keys, your Klipy and GIPHY keys, and the WebDAV and Backup passwords) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
   system keyring (without a keyring: only while the app runs, so you enter it again next time).
   One an earlier version kept in plain text is encrypted the first time it's read.
+- **AI starts at Off and Internet starts off.** Until you pick an AI in Settings → AI/Internet, no ✦ button shows anywhere in the app and nothing is ever sent to an AI.
 
-**Settings → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
+**Settings → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows the folder where it keeps everything, and **Where the app is** → **Show** shows the .exe (AppImage) itself. **Move…** puts the .exe (AppImage) in a folder you pick, after asking: Start with Windows and your shortcuts to it follow it, the app restarts from there and the old copy is deleted. Nothing else moves.
 
 ## What it touches on your PC
 
 ### Windows
 | | |
 |---|---|
-| **Reads** | Nothing of yours outside its own settings. |
+| **Reads** | Its own settings. **My folder**, only if you pick one: the names and sizes of the pictures and GIFs in it (three levels deep), and the ones whose names match your words, to show them. Nothing in it is changed. The **start setup** looks for the saved look (`Settings\look.json`: theme, language, aGoldenHub bar, Window switches) of other aGolden apps in `C:\Users\<you>\aGolden`, to offer **Bring settings from another aGolden app**; nothing else of theirs is read. |
 | **Notes from aGoldenHub** | While the app runs, it looks about twice a second for two small note files in its own `Settings` folder: `quit.txt`, left by [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) before it updates, uninstalls or closes the app, or by a second copy of this app when you choose its **Force close** (the open copy then quits the normal way), and `raise.txt`, left by aGoldenHub when you click the app there while it is already open (it comes to the front). The app deletes the note and reads nothing from it; it also deletes a leftover one when it starts. Nothing goes online. |
-| **Writes** | `C:\Users\<you>\aGolden\aGoldenReaction\Settings` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `C:\Users\<you>\aGolden\aGoldenReaction\Files` (or the folder you choose). While an update you chose installs: the new `.exe` next to the old one, swapped in place. |
-| **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenReaction\Settings` (settings, Favorites, your keys if you add them, the AI's kept answers, its error log in `logs`, and `look.json` with its theme, language, aGoldenHub bar and Window switches for another aGolden app's start setup; your searches only if you turn that on) and what you save in `C:\Users\<you>\aGolden\aGoldenReaction\Files` (or the folder you choose). Backup, only if you turn it on: its copies in `Backups` and in the places you picked. For **Copy for Discord** and dragging one out: a copy of that one file in your temporary folder (`%TEMP%\aGoldenReaction`), removed after two days. While an update you chose installs: the new `.exe` next to the old one, swapped in place. |
+| **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. Only if you press **Move…** (Where the app is): your shortcuts to the .exe (Desktop, Start menu, taskbar) are pointed at the new place. |
 | **Administrator rights** | Never asked for. |
 
 ### Linux
 | | |
 |---|---|
-| **Reads** | Nothing of yours outside its own settings. |
-| **Writes** | `~/aGolden/aGoldenReaction/Settings` (settings, Favorites, your keys if you add them, Claude's kept answers; your searches only if you turn that on) and what you save in `~/aGolden/aGoldenReaction/Files` (or the folder you choose). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
-| **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
+| **Reads** | Its own settings. **My folder**, only if you pick one (as on Windows). The **start setup** looks for the saved look (`Settings/look.json`) of other aGolden apps in `~/aGolden`, to offer **Bring settings from another aGolden app**; nothing else of theirs is read. |
+| **Writes** | `~/aGolden/aGoldenReaction/Settings` (settings, Favorites, your keys if you add them, the AI's kept answers, its error log in `logs`, and `look.json`; your searches only if you turn that on) and what you save in `~/aGolden/aGoldenReaction/Files` (or the folder you choose). Backup, only if you turn it on: its copies in `Backups` and in the places you picked. For **Copy for Discord** and dragging one out: a copy of that one file in the temporary folder (`/tmp/aGoldenReaction` on most systems), removed after two days. While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off (**Move…** points it at the new place). |
 | **Administrator rights** | Never asked for. |
 
 ## What it sends over the internet
 
 **By itself:** nothing. Nothing is loaded from the internet when it opens (the spell checker is off). It only checks for updates when you press *Check for updates*, or each time it opens if you turn on *Check for updates when the app opens*. It never installs by itself: you press Update, unless you turn on *Install right away when I press Check for updates* (then a check you start installs what it finds).
 
-Everything else happens only when you use the feature:
+**Internet** (Settings → AI/Internet) starts off: while it's off, nothing below goes online (only update checks, which have their own switches, and an AI **On this PC (Ollama)**, which never leaves your computer). Everything else happens only when Internet is on and you use the feature:
 
 - **A search** (only when you start one): **your words** go to the sources you switched on: `tenor.com` (its search page), `www.bing.com` (Bing Images), `www.reddit.com`, `api.klipy.com` (with your Klipy key), `api.giphy.com` (with your GIPHY key). The GIFs and pictures they answer with are loaded from where they are. Those sites see your IP address, as for any search. Requests to Reddit say they come from aGoldenReaction; the others use a normal browser name.
-- **Claude (optional, off):** only if you turn it on and add your key: your words, and small still frames of up to 40 candidates, go to `api.anthropic.com`.
-- **Copy for Discord / Save:** downloads that one GIF or picture from where it is.
+- **✦ AI search** (only if you pick an AI in Settings → AI/Internet, which starts at Off, and turn on ✦ AI search): your words, and small still frames of up to 40 candidates, go to the AI you picked, with your key. **Claude:** `api.anthropic.com`; **OpenRouter:** `openrouter.ai`; **Other service:** the address you typed; **On this PC (Ollama):** `127.0.0.1:11434`, which never leaves your computer. With several ticked, each search asks which one answers.
+- **Copy for Discord / Save / dragging one out:** downloads that one GIF or picture from where it is (an opened one is fetched a moment after you open it, so it can be dragged). With **Shrink for Discord** on, a file over the limit is the lighter copy from the same site.
+- **WebDAV / Nextcloud**, only if you turned on Backup with a WebDAV place and Internet is on: the backup copy, to the address you typed, with the user name and password you gave.
 - **Update checks:** `github.com`: where this repo's "newest release" address points (that is the newest version), and the file's plain download link when you press Update. GitHub doesn't count either one against its hourly limit; if it ever says "too many", the app tells you the time to try again.
 - **Open the page:** opens it in your browser, only when you click it.
 
@@ -120,7 +132,7 @@ Everything else happens only when you use the feature:
   [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Show the aGoldenHub bar at the bottom of the app** (off at first) adds a bar that goes through them. Both are
   plain links: nothing is loaded or sent until you click one.
 
-That's the complete list of addresses in the code. There's no account, no ads, no analytics and no log server. A Claude API key, if you add one, stays on your device and goes only to `api.anthropic.com` (each search costs a little on your own Claude Console account).
+That's the complete list of addresses in the code. There's no account, no ads, no analytics and no log server: the error log stays on your computer. An AI key, if you add one, stays on your device and goes only to the service it belongs to (with a paid one, each search costs a little on your own account there).
 
 ## Pop-ups and command windows
 
@@ -131,6 +143,8 @@ new version in place of the old .exe, opens the app again and closes itself), an
 in the Danger zone (it finishes the job once the app has closed).
 
 **Force close** (offered when you open a second copy while one is already open): if the open copy runs as administrator and Windows refuses to close it, a pop-up says so and asks first. Only after **Yes** does the app start Windows PowerShell once, without a window, to ask Windows for administrator rights (Windows shows its own question) and close that copy; nothing else is run. **No** leaves everything as it is.
+
+Turning **Internet** off, or setting AI to **Off**, first shows a pop-up with everything that stops in this app. **Move…** (Where the app is) asks first, showing from where to where.
 
 The **Quit …?** question (shown when **Ask before quitting** is on) has a **Don't ask again** box: ticking it and pressing **Quit** turns **Ask before quitting** off, and Settings turns it back on. No other pop-up has such a box; the Danger zone and anything that moves or deletes files ask every time.
 
@@ -155,7 +169,7 @@ The **Quit …?** question (shown when **Ask before quitting** is on) has a **Do
 
 ## Removing it
 
-> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete your Favorites, your keys and your remembered searches, with its settings. **Files you saved stay** unless you tick the box below.
+> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete your Favorites, your keys and your remembered searches, with its settings and its error log. **Files you saved stay** unless you tick the box below, and so do Backup's copies (`Backups`, and the places you picked): delete them yourself if you want them gone.
 
 **From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app
 asks once more and shows exactly what goes and what stays; nothing happens unless you say Yes.
@@ -179,7 +193,7 @@ it with your desktop's keyring app.
 
 - Windows 10 / 11 (64-bit) and Linux (64-bit). No Android version yet.
 - The sources have their own terms of use; the app opens their normal search pages (or their API with your own key), the same way you would. A site that changes its pages can stop that source until the app is updated.
-- Keys you add (Claude, Klipy, GIPHY) stay on your device and go only to their own service.
+- Keys you add (your AI keys, Klipy, GIPHY) stay on your device and go only to their own service.
 - A hobby project, provided as is, without warranty.
 - Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md).
 
