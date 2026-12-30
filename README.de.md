@@ -1,5 +1,7 @@
-<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
+<!-- source-sha256: e01f593555efa70216db6aa6373e553fa21e491f1f78362b258aa57b539646df -->
 > Diese Seite wurde maschinell übersetzt und kann Fehler enthalten. Maßgeblich ist die englische Seite: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenReaction" width="100%"></p>
 
 # aGoldenReaction
 
@@ -55,7 +57,7 @@ Um zu suchen, mindestens eine Quelle aktivieren (**Einstellungen → Quellen**) 
 - **Updates:** *Beim Start nach Updates suchen* (der Button oben) öffnet einen Bildschirm mit jedem Schritt; was gerade passiert, bleibt oben. *Beim Start nach Updates suchen*, *Sofort installieren, wenn ich auf Nach Updates suchen drücke* und *Update-Bildschirm von selbst schließen* (Einstellungen → Updates) sind optional (aus). Ein Update-Download, der abgebrochen wird, kein Programm ist oder auf einer vollen Festplatte nicht passt, wird abgelehnt und sagt warum.
 - **Sicherung (optional, aus):** Das Speichern-Symbol neben Einstellungen. Eine Kopie der App-Einstellungen (deine Schlüssel nur in einer kopierten, mit Passwort gesperrten Version) geht an die Orte, die du wählst: **ein Ordner** (OneDrive-, Google Drive- oder Dropbox-Ordner funktionieren auch), **ein USB-Stick** (kopiert, wenn er eingesteckt ist) oder **WebDAV / Nextcloud** (nur während Internet an ist), bei jeder Änderung, einmal täglich oder nur wenn du drückst. **Mit Passwort sperren** verschlüsselt die Kopie (AES-256-GCM, Schlüssel aus deinem Passwort mit scrypt); **Vergleichen** zeigt, was eine Kopie ändern würde, und **Zurückholen** stellt sie wieder her. Kopien werden in `C:\Users\<du>\aGolden\aGoldenReaction\Backups` (Linux `~/aGolden/aGoldenReaction/Backups`) und den Orten, die du gewählt hast, gespeichert.
 - **Protokolle:** Die App führt eine kurze Liste ihrer eigenen Fehler nur auf diesem Computer (`Einstellungen\logs\errors.txt`, höchstens 512 KB, eine ältere Datei behalten; Zurücksetzen leert sie). Nichts wird gesendet. **Meine Protokolle exportieren** (Einstellungen → Protokolle) speichert eine Kopie, aus der zuerst persönliche Details entfernt wurden (dein Benutzername, der Name dieses Computers, dein Home-Ordner, E-Mail- und Internetadressen, Schlüssel) und zeigt sie an, bevor du sie speicherst.
-- **Dein Look:** Der gleiche Look wie die anderen aGolden-Apps: Die Tabs als eine Reihe verbundener Buttons in der oberen Reihe, Einstellungen rechts. In einem breiten Fenster ist Einstellungen ein Board: Jede Gruppe eine Karte in 2 oder 3 Spalten, eine Suche oben (sie findet auch ähnliche Treffer), Updates und die Gefahrenzone unten quer. **Wo die App ist** zeigt die .exe (AppImage) mit **Anzeigen** und **Verschieben…** (Start mit Windows und die Shortcuts folgen ihr). Light, Dark und AMOLED-Theme, Textgröße, Tray-Optionen und *Mit Windows starten* (Linux: *Beim Anmelden starten*), alle aus. Auf Linux braucht das Tray-Symbol AppIndicator-Unterstützung (auf GNOME eine Erweiterung).
+- **Dein Look:** Der gleiche Look wie die anderen aGolden-Apps: Die Tabs als eine Reihe verbundener Buttons in der oberen Reihe, Einstellungen rechts. In einem breiten Fenster ist Einstellungen ein Board: Jede Gruppe eine Karte in 2 oder 3 Spalten, eine Suche oben (sie findet auch ähnliche Treffer), Updates und die Gefahrenzone unten quer. **Wo die App ist** zeigt die .exe (AppImage) mit **Anzeigen** und **Verschieben…** (Start mit Windows und die Shortcuts folgen ihr). Light, Dark und AMOLED-Theme, Textgröße, Bewegung (anfangs aus), Tray-Optionen und *Mit Windows starten* (Linux: *Beim Anmelden starten*), alle aus. Auf Linux braucht das Tray-Symbol AppIndicator-Unterstützung (auf GNOME eine Erweiterung).
 - **Großer Text und schmale Fenster:** Die Textgröße ist der echte Zoom des Fensters; die obere Reihe bleibt eine Reihe (die eigenen Dinge der App werden zuerst verkürzt, dann werden Nach Updates suchen und Einstellungen zu Icons), und Pop-ups, Nachrichten und Einstellungen bleiben innerhalb des Fensters.
 - **Touchscreens:** Wische nach links oder rechts, um Tabs zu wechseln.
 
@@ -190,7 +192,7 @@ Die **Beenden …?**-Frage (wird angezeigt, wenn **Vor dem Beenden fragen** akti
 - Die Quellen unterliegen ihren eigenen Nutzungsbedingungen; die App öffnet deren normale Suchseiten (oder deren API mit Ihrem eigenen Schlüssel), genau wie Sie es selbst tun würden. Eine Website, die ihre Seiten ändert, kann diese Quelle bis zu einem App-Update lahmlegen.
 - Schlüssel, die Sie hinzufügen (Ihre KI-Schlüssel, Klipy, GIPHY), verbleiben auf Ihrem Gerät und werden nur an den jeweiligen Dienst gesendet.
 - Ein Hobbyprojekt, das ohne Gewähr bereitgestellt wird.
-- Einen Fehler gefunden? [Ein Issue eröffnen](../../issues/new/choose) (persönliche Daten bitte weglassen). Ein Sicherheitsproblem? Siehe [SECURITY.md](.github/SECURITY.md).
+- Einen Fehler gefunden? [Ein Issue eröffnen](../../issues/new/choose) (persönliche Daten bitte weglassen). Ein Sicherheitsproblem? Siehe [SECURITY.md](.github/SECURITY.md). In der App: **Einstellungen → Idee vorschlagen oder Fehler melden** (öffnet diese Seite; die App selbst sendet nichts).
 
 ## Was sich geändert hat
 

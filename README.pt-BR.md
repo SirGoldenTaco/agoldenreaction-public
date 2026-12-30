@@ -1,5 +1,7 @@
-<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
+<!-- source-sha256: e01f593555efa70216db6aa6373e553fa21e491f1f78362b258aa57b539646df -->
 > Esta página foi traduzida automaticamente e pode conter erros. A página em inglês é a referência: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenReaction" width="100%"></p>
 
 # aGoldenReaction
 
@@ -55,7 +57,7 @@ Para pesquisar, ative pelo menos uma fonte (**Configurações → Fontes**) e **
 - **Atualizações:** *Verificar atualizações* (o botão no topo) abre uma tela com cada etapa; o que está acontecendo agora fica no topo. *Verificar atualizações ao abrir o app*, *Instalar imediatamente quando eu pressionar Verificar atualizações* e *Fechar a tela de atualização por conta própria* (Configurações → Atualizações) são opcionais (desativados). Um download de atualização que é interrompido, não é um programa, ou não cabe em um disco cheio é recusado e diz o porquê.
 - **Backup (opcional, desativado):** o ícone de salvar ao lado de Configurações. Uma cópia das configurações do app (suas chaves apenas em uma cópia bloqueada com senha) vai para os lugares que você escolher: **uma pasta** (pastas do OneDrive, Google Drive ou Dropbox também funcionam), **uma chave USB** (copiada quando conectada) ou **WebDAV / Nextcloud** (apenas enquanto a Internet está ativada), a cada alteração, uma vez por dia ou apenas quando você pressionar. **Bloquear com uma senha** criptografa a cópia (AES-256-GCM, chave da sua senha com scrypt); **Comparar** mostra o que uma cópia alteraria e **Restaurar** a recupera. As cópias são mantidas em `C:\Users\<you>\aGolden\aGoldenReaction\Backups` (Linux `~/aGolden/aGoldenReaction/Backups`) e nos lugares que você escolheu.
 - **Logs:** o app mantém uma lista curta de seus próprios erros apenas neste computador (`Settings\logs\errors.txt`, no máximo 512 KB, um arquivo mais antigo mantido; Reset o esvazia). Nada é enviado. **Exportar meus logs** (Configurações → Logs) salva uma cópia com detalhes pessoais removidos primeiro (seu nome de usuário, o nome deste computador, sua pasta inicial, e-mail e endereços da internet, chaves) e mostra-a antes de você salvá-la.
-- **Seu visual:** o mesmo visual dos outros apps aGolden: as abas como uma linha de botões unidos na linha do topo, Configurações à direita. Em uma janela larga, Configurações é um quadro: cada grupo um cartão em 2 ou 3 colunas, uma busca no topo (ela também encontra correspondências próximas), Atualizações e a Zona de Perigo atravessando a parte inferior. **Onde o app está** mostra o .exe (AppImage) com **Mostrar** e **Mover…** (Iniciar com Windows e os atalhos o seguem). Temas Claro, Escuro e AMOLED, tamanho do texto, opções da bandeja e *Iniciar com Windows* (Linux: *Iniciar quando eu fizer login*), todos desativados. No Linux, o ícone da bandeja precisa de suporte a AppIndicator (no GNOME, uma extensão).
+- **Seu visual:** o mesmo visual dos outros apps aGolden: as abas como uma linha de botões unidos na linha do topo, Configurações à direita. Em uma janela larga, Configurações é um quadro: cada grupo um cartão em 2 ou 3 colunas, uma busca no topo (ela também encontra correspondências próximas), Atualizações e a Zona de Perigo atravessando a parte inferior. **Onde o app está** mostra o .exe (AppImage) com **Mostrar** e **Mover…** (Iniciar com Windows e os atalhos o seguem). Temas Claro, Escuro e AMOLED, tamanho do texto, movimento (desativado no início), opções da bandeja e *Iniciar com Windows* (Linux: *Iniciar quando eu fizer login*), todos desativados. No Linux, o ícone da bandeja precisa de suporte a AppIndicator (no GNOME, uma extensão).
 - **Texto grande e janelas estreitas:** o tamanho do texto é o zoom real da janela; a linha do topo permanece uma linha (as coisas do próprio app encurtam primeiro, depois Verificar atualizações e Configurações se tornam ícones), e pop-ups, mensagens e Configurações permanecem dentro da janela.
 - **Telas de toque:** deslize para a esquerda ou direita para mudar de aba.
 
@@ -197,7 +199,7 @@ com o aplicativo de keyring da sua área de trabalho.
 - As fontes possuem seus próprios termos de uso; o app abre as páginas de busca normais delas (ou sua API com a sua própria chave), da mesma forma que você faria. Um site que altere suas páginas pode interromper essa fonte até que o app seja atualizado.
 - As chaves que você adicionar (suas chaves de IA, Klipy, GIPHY) permanecem no seu dispositivo e são enviadas apenas para o serviço correspondente.
 - Um projeto de hobby, fornecido como está, sem garantia.
-- Encontrou um bug? [Abra uma issue](../../issues/new/choose) (não inclua dados pessoais nela). Um problema de segurança? Veja [SECURITY.md](.github/SECURITY.md).
+- Encontrou um bug? [Abra uma issue](../../issues/new/choose) (não inclua dados pessoais nela). Um problema de segurança? Veja [SECURITY.md](.github/SECURITY.md). No app: **Configurações → Sugerir uma ideia ou relatar um bug** (abre esta página; o app em si não envia nada).
 
 ## O que mudou
 

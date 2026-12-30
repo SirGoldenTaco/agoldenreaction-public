@@ -1,5 +1,7 @@
-<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
+<!-- source-sha256: e01f593555efa70216db6aa6373e553fa21e491f1f78362b258aa57b539646df -->
 > Esta página se tradujo automáticamente y puede contener errores. La página en inglés es la referencia: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenReaction" width="100%"></p>
 
 # aGoldenReaction
 
@@ -55,7 +57,7 @@ Para buscar, activa al menos una fuente (**Ajustes → Fuentes**) e **Internet**
 - **Actualizaciones:** *Buscar actualizaciones* (el botón de arriba) abre una pantalla con cada paso; lo que está pasando ahora se mantiene arriba. *Buscar actualizaciones al abrir la app*, *Install right away when I press Check for updates* y *Close the update screen by itself* (Ajustes → Updates) son opcionales (desactivados). Una descarga de actualización que se interrumpe, no es un programa, o no cabe en un disco lleno se rechaza e indica por qué.
 - **Copia de seguridad (opcional, desactivado):** el icono de guardar junto a Ajustes. Una copia de los ajustes de la app (tus claves solo en una copia bloqueada con contraseña) va a los lugares que elijas: **una carpeta** (las carpetas de OneDrive, Google Drive o Dropbox también funcionan), **una llave USB** (copiada cuando se conecta) o **WebDAV / Nextcloud** (solo mientras Internet esté activado), cada cambio, una vez al día o solo cuando presiones. **Lock with a password** cifra la copia (AES-256-GCM, clave desde tu contraseña con scrypt); **Compare** muestra qué cambiaría una copia y **Bring back** la restaura. Las copias se conservan en `C:\Users\<you>\aGolden\aGoldenReaction\Backups` (Linux `~/aGolden/aGoldenReaction/Backups`) y en los lugares que elegiste.
 - **Registros:** la app mantiene una lista breve de sus propios errores solo en este ordenador (`Settings\logs\errors.txt`, máximo 512 KB, se conserva un archivo anterior; Reset lo vacía). Nada se envía. **Export my logs** (Ajustes → Logs) guarda una copia con los detalles personales eliminados primero (tu nombre de usuario, el nombre de este ordenador, tu carpeta de inicio, direcciones de correo electrónico e internet, claves) y la muestra antes de guardarla.
-- **Tu apariencia:** la misma apariencia que las otras apps aGolden: las pestañas como una fila de botones unidos en la fila superior, Ajustes a la derecha. En una ventana ancha, Ajustes es un tablero: cada grupo una tarjeta en 2 o 3 columnas, una búsqueda arriba (también encuentra coincidencias cercanas), Updates y la Danger zone a lo largo de la parte inferior. **Where the app is** muestra el .exe (AppImage) con **Show** y **Move…** (Start with Windows y los accesos directos lo siguen). Temas Light, Dark y AMOLED, tamaño de texto, opciones de bandeja y *Start with Windows* (Linux: *Start when I sign in*), todo desactivado. En Linux, el icono de bandeja necesita soporte de AppIndicator (en GNOME, una extensión).
+- **Tu apariencia:** la misma apariencia que las otras apps aGolden: las pestañas como una fila de botones unidos en la fila superior, Ajustes a la derecha. En una ventana ancha, Ajustes es un tablero: cada grupo una tarjeta en 2 o 3 columnas, una búsqueda arriba (también encuentra coincidencias cercanas), Updates y la Danger zone a lo largo de la parte inferior. **Where the app is** muestra el .exe (AppImage) con **Show** y **Move…** (Start with Windows y los accesos directos lo siguen). Temas Light, Dark y AMOLED, tamaño de texto, movimiento (desactivado al principio), opciones de bandeja y *Start with Windows* (Linux: *Start when I sign in*), todo desactivado. En Linux, el icono de bandeja necesita soporte de AppIndicator (en GNOME, una extensión).
 - **Texto grande y ventanas estrechas:** el tamaño de texto es el zoom real de la ventana; la fila superior se mantiene en una fila (las cosas propias de la app se acortan primero, luego Check for updates y Settings se convierten en iconos), y las ventanas emergentes, mensajes y Ajustes se mantienen dentro de la ventana.
 - **Pantallas táctiles:** desliza a la izquierda o a la derecha para cambiar de pestaña.
 
@@ -201,7 +203,7 @@ con la app de anillo de claves de tu escritorio.
 - Las fuentes tienen sus propios términos de uso; la app abre sus páginas de búsqueda normales (o su API con tu propia clave), de la misma manera que lo harías tú. Un sitio que cambie sus páginas puede dejar de funcionar esa fuente hasta que la app se actualice.
 - Las claves que agregues (tus claves de IA, Klipy, GIPHY) permanecen en tu dispositivo y solo se envían a su propio servicio.
 - Un proyecto de afición, proporcionado tal cual, sin garantía.
-- ¿Encontraste un error? [Abre un issue](../../issues/new/choose) (no incluyas detalles personales). ¿Un problema de seguridad? Consulta [SECURITY.md](.github/SECURITY.md).
+- ¿Encontraste un error? [Abre un issue](../../issues/new/choose) (no incluyas detalles personales). ¿Un problema de seguridad? Consulta [SECURITY.md](.github/SECURITY.md). En la app: **Ajustes → Proponer una idea o informar de un error** (abre esta página; la app no envía nada).
 
 ## Qué ha cambiado
 

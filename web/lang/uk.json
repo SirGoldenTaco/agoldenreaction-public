@@ -216,5 +216,8 @@
  "Every search: your words go to the sources you switched on": "Кожен пошук: ваші слова надходять до джерел, які ви увімкнули",
  "Showing the GIFs and pictures they answer with": "Показуємо GIF та зображення, якими вони відповідають",
  "Copy for Discord, Save and dragging one out: that one file is downloaded": "Скопіювати для Discord, Зберегти та перетягування одного файлу: цей файл завантажується",
- "{1} looked at the candidates and put the real matches first": "{1} переглянув кандидатів і поставив справжні збіги на перше місце"
+ "{1} looked at the candidates and put the real matches first": "{1} переглянув кандидатів і поставив справжні збіги на перше місце",
+ "Not in your folder": "Немає у вашій папці",
+ "Install xclip or wl-clipboard to copy files": "Установіть xclip або wl-clipboard, щоб копіювати файли",
+ "The clipboard didn't take it": "Буфер обміну не прийняв це"
 }

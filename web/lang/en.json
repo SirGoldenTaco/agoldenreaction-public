@@ -218,5 +218,8 @@
  "Every search: your words go to the sources you switched on": "Every search: your words go to the sources you switched on",
  "Showing the GIFs and pictures they answer with": "Showing the GIFs and pictures they answer with",
  "Copy for Discord, Save and dragging one out: that one file is downloaded": "Copy for Discord, Save and dragging one out: that one file is downloaded",
- "{1} looked at the candidates and put the real matches first": "{1} looked at the candidates and put the real matches first"
+ "{1} looked at the candidates and put the real matches first": "{1} looked at the candidates and put the real matches first",
+ "Not in your folder": "Not in your folder",
+ "Install xclip or wl-clipboard to copy files": "Install xclip or wl-clipboard to copy files",
+ "The clipboard didn't take it": "The clipboard didn't take it"
 }

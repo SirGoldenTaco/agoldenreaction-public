@@ -136,7 +136,7 @@
  "Remove this tag": "Retirer cette étiquette",
  "Any size": "Toute taille",
  "Fits Discord": "Passe sur Discord",
- "Leaves out the ones known to be over Discord's upload limit (Settings → Discord)": "Écarte ceux dont on sait qu'ils dépassent la limite d'envoi de Discord (Réglages → Discord)",
+ "Leaves out the ones known to be over Discord's upload limit (Settings → Discord)": "Écarte ceux dont on sait qu'ils dépassent la limite d'envoi de Discord (Paramètres → Discord)",
  "From my folder": "De mon dossier",
  "Shrink for Discord": "Alléger pour Discord",
  "Copies the lighter copy its site offers, or its link when there is none": "Copie la version plus légère offerte par son site, ou son lien s'il n'y en a pas",
@@ -219,5 +219,8 @@
  "Every search: your words go to the sources you switched on": "Chaque recherche : vos mots sont envoyés aux sources activées",
  "Showing the GIFs and pictures they answer with": "Affichage des GIFs et images qui y répondent",
  "Copy for Discord, Save and dragging one out: that one file is downloaded": "Copier pour Discord, Enregistrer et glisser-déposer : ce fichier est téléchargé",
- "{1} looked at the candidates and put the real matches first": "{1} a examiné les candidats et placé les vraies correspondances en premier"
+ "{1} looked at the candidates and put the real matches first": "{1} a examiné les candidats et placé les vraies correspondances en premier",
+ "Not in your folder": "Pas dans votre dossier",
+ "Install xclip or wl-clipboard to copy files": "Installez xclip ou wl-clipboard pour copier des fichiers",
+ "The clipboard didn't take it": "Le presse-papiers ne l'a pas accepté"
 }

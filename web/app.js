@@ -571,6 +571,9 @@ function start() {
   initUpdates();
   ["dragover", "drop"].forEach((t) => document.addEventListener(t, (e) => e.preventDefault()));
 
+  // text shared to the app from another Android app ("Share → aGoldenReaction"): that's what it searches for
+  window.__sharedText = (t) => { const w = String(t || "").replace(/https?:\/\/\S+/g, " ").replace(/\s+/g, " ").trim().slice(0, 200); if (!w) { toast("There are no words in what was shared.", true); return; } closeItem(); tab("find"); $("q").value = w; search(w); };
+  if (PHONE) { const t = window.AndroidNative.sharedText ? window.AndroidNative.sharedText() : ""; if (t) window.__sharedText(t); }
   $("q").focus();
 }
 start();

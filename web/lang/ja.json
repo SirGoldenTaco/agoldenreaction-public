@@ -216,5 +216,8 @@
  "Every search: your words go to the sources you switched on": "すべての検索: 入力した言葉はオンにしたソースに送信されます",
  "Showing the GIFs and pictures they answer with": "それらが返した GIF と画像を表示します",
  "Copy for Discord, Save and dragging one out: that one file is downloaded": "Discord 用にコピー、保存、ドラッグアウト: その 1 ファイルがダウンロードされます",
- "{1} looked at the candidates and put the real matches first": "{1} が候補を確認して実際の一致を優先表示しました"
+ "{1} looked at the candidates and put the real matches first": "{1} が候補を確認して実際の一致を優先表示しました",
+ "Not in your folder": "あなたのフォルダーにはありません",
+ "Install xclip or wl-clipboard to copy files": "ファイルをコピーするには xclip か wl-clipboard をインストールしてください",
+ "The clipboard didn't take it": "クリップボードが受け付けませんでした"
 }

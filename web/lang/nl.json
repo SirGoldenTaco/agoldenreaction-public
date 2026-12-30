@@ -216,5 +216,8 @@
  "Every search: your words go to the sources you switched on": "Elke zoekopdracht: je woorden gaan naar de bronnen die je hebt ingeschakeld",
  "Showing the GIFs and pictures they answer with": "Toont de GIF's en afbeeldingen waarnaar ze zoeken",
  "Copy for Discord, Save and dragging one out: that one file is downloaded": "Kopieer voor Discord, Opslaan en er één naar buiten slepen: dat ene bestand wordt gedownload",
- "{1} looked at the candidates and put the real matches first": "{1} keek naar de kandidaten en zette de echte matches bovenaan"
+ "{1} looked at the candidates and put the real matches first": "{1} keek naar de kandidaten en zette de echte matches bovenaan",
+ "Not in your folder": "Niet in je map",
+ "Install xclip or wl-clipboard to copy files": "Installeer xclip of wl-clipboard om bestanden te kopiëren",
+ "The clipboard didn't take it": "Het klembord nam het niet aan"
 }

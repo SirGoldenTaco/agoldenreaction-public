@@ -1,5 +1,7 @@
-<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
+<!-- source-sha256: e01f593555efa70216db6aa6373e553fa21e491f1f78362b258aa57b539646df -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenReaction" width="100%"></p>
 
 # aGoldenReaction
 
@@ -55,7 +57,7 @@ Om te zoeken, schakel je ten minste één bron in (**Instellingen → Bronnen**)
 - **Updates:** *Controleer op updates* (de knop bovenaan) opent een scherm met elke stap; wat er nu gebeurt, blijft bovenaan staan. *Controleer op updates bij het openen van de app*, *Installeer direct wanneer ik op Controleer op updates druk* en *Sluit het updatescherm vanzelf* (Instellingen → Updates) zijn optioneel (uit). Een update-download die wordt afgebroken, geen programma is, of niet past op een vol disk, wordt geweigerd en het waarom wordt aangegeven.
 - **Back-up (optioneel, uit):** het bewaaricon naast Instellingen. Een kopie van de app-instellingen (je sleutels alleen in een kopie die is vergrendeld met een wachtwoord) gaat naar de locaties die je kiest: **een map** (OneDrive-, Google Drive- of Dropbox-mappen werken ook), **een USB-stick** (gekopieerd wanneer deze is aangesloten) of **WebDAV / Nextcloud** (alleen terwijl Internet aan staat), bij elke wijziging, een keer per dag of alleen wanneer je drukt. **Vergrendelen met een wachtwoord** versleutelt de kopie (AES-256-GCM, sleutel afgeleid van je wachtwoord met scrypt); **Vergelijken** toont wat een kopie zou wijzigen en **Terughalen** herstelt het. Kopieën worden bewaard in `C:\Users\<you>\aGolden\aGoldenReaction\Backups` (Linux `~/aGolden/aGoldenReaction/Backups`) en de locaties die je hebt gekozen.
 - **Logboeken:** de app bewaart een korte lijst met zijn eigen fouten alleen op deze computer (`Settings\logs\errors.txt`, maximaal 512 KB, één oudere bestand wordt bewaard; Reset leegt het). Er wordt niets verzonden. **Mijn logboeken exporteren** (Instellingen → Logboeken) bewaart een kopie waarbij persoonlijke gegevens eerst zijn verwijderd (je gebruikersnaam, de naam van deze computer, je thuismap, e-mail- en internetadressen, sleutels) en toont deze voordat je hem opslaat.
-- **Je uiterlijk:** hetzelfde uiterlijk als de andere aGolden-apps: de tabs als één rij aaneengesloten knoppen in de bovenste rij, Instellingen rechts. In een breed venster is Instellingen een paneel: elke groep een kaart in 2 of 3 kolommen, één zoekbalk bovenaan (vindt ook nabije matches), Updates en het Gevaarzone-gedeelte onderaan. **Waar de app staat** toont de .exe (AppImage) met **Weergeven** en **Verplaatsen…** (Start met Windows en de snelkoppelingen volgen dit). Lichte, Donkere en AMOLED-thema's, tekstgrootte, systeemvakopties en *Start met Windows* (Linux: *Start wanneer ik inlog*), allemaal uit. Op Linux heeft het systeemvakpictogram AppIndicator-ondersteuning nodig (op GNOME, een extensie).
+- **Je uiterlijk:** hetzelfde uiterlijk als de andere aGolden-apps: de tabs als één rij aaneengesloten knoppen in de bovenste rij, Instellingen rechts. In een breed venster is Instellingen een paneel: elke groep een kaart in 2 of 3 kolommen, één zoekbalk bovenaan (vindt ook nabije matches), Updates en het Gevaarzone-gedeelte onderaan. **Waar de app staat** toont de .exe (AppImage) met **Weergeven** en **Verplaatsen…** (Start met Windows en de snelkoppelingen volgen dit). Lichte, Donkere en AMOLED-thema's, tekstgrootte, beweging (in het begin uit), systeemvakopties en *Start met Windows* (Linux: *Start wanneer ik inlog*), allemaal uit. Op Linux heeft het systeemvakpictogram AppIndicator-ondersteuning nodig (op GNOME, een extensie).
 - **Grote tekst en smalle vensters:** tekstgrootte is de echte zoom van het venster; de bovenste rij blijft één rij (de eigen elementen van de app worden eerst verkort, dan worden Controleer op updates en Instellingen iconen), en pop-ups, berichten en Instellingen blijven binnen het venster.
 - **Touchscreens:** veeg naar links of rechts om van tab te wisselen.
 
@@ -192,7 +194,7 @@ verwijdert met de keyring-app van je desktop.
 - De bronnen hebben hun eigen gebruiksvoorwaarden; de app opent hun normale zoekpagina's (of hun API met je eigen sleutel), op dezelfde manier als jij dat zou doen. Een site die zijn pagina's wijzigt, kan die bron stoppen totdat de app is bijgewerkt.
 - Sleutels die je toevoegt (je AI-sleutels, Klipy, GIPHY) blijven op je apparaat en gaan alleen naar hun eigen dienst.
 - Een hobbyproject, verstrekt zoals het is, zonder garantie.
-- Een bug gevonden? [Open een issue](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Zie [SECURITY.md](.github/SECURITY.md).
+- Een bug gevonden? [Open een issue](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Zie [SECURITY.md](.github/SECURITY.md). In de app: **Instellingen → Idee voorstellen of bug melden** (opent deze pagina; de app zelf verstuurt niets).
 
 ## Wat er veranderd is
 

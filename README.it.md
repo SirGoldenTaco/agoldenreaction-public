@@ -1,5 +1,7 @@
-<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
+<!-- source-sha256: e01f593555efa70216db6aa6373e553fa21e491f1f78362b258aa57b539646df -->
 > Questa pagina è stata tradotta automaticamente e può contenere errori. La pagina in inglese è il riferimento: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenReaction" width="100%"></p>
 
 # aGoldenReaction
 
@@ -55,7 +57,7 @@ Per cercare, attiva almeno una sorgente (**Impostazioni → Sorgenti**) e **Inte
 - **Aggiornamenti:** *Controlla aggiornamenti* (il pulsante in alto) apre una schermata con ogni passaggio; ciò che sta accadendo ora resta in cima. *Controlla aggiornamenti all'avvio dell'app*, *Installa subito quando premo Controlla aggiornamenti* e *Chiudi la schermata degli aggiornamenti da sola* (Impostazioni → Aggiornamenti) sono facoltativi (disattivati). Un download di aggiornamento interrotto, che non è un programma, o che non sta su un disco pieno viene rifiutato e dice perché.
 - **Backup (facoltativa, disattivata):** l'icona di salvataggio accanto a Impostazioni. Una copia delle impostazioni dell'app (le tue chiavi solo in una copia bloccata con una password) va nei luoghi che scegli: **una cartella** (le cartelle di OneDrive, Google Drive o Dropbox funzionano anche), **una chiavetta USB** (copiata quando è collegata) o **WebDAV / Nextcloud** (solo mentre Internet è attivo), a ogni modifica, una volta al giorno o solo quando premi. **Blocca con una password** crittografa la copia (AES-256-GCM, chiave dalla tua password con scrypt); **Confronta** mostra cosa cambierebbe una copia e **Ripristina** la ripristina. Le copie sono conservate in `C:\Users\<you>\aGolden\aGoldenReaction\Backups` (Linux `~/aGolden/aGoldenReaction/Backups`) e nei luoghi che hai scelto.
 - **Log:** l'app mantiene un breve elenco dei propri errori solo su questo computer (`Settings\logs\errors.txt`, al massimo 512 KB, un file più vecchio conservato; Reset lo svuota). Nulla viene inviato. **Esporta i miei log** (Impostazioni → Log) salva una copia con i dettagli personali rimossi prima (il tuo nome utente, il nome di questo computer, la tua cartella home, indirizzi e-mail e internet, chiavi) e la mostra prima che tu la salvi.
-- **Il tuo aspetto:** lo stesso aspetto delle altre app aGolden: le schede come una riga di pulsanti uniti nella riga superiore, Impostazioni a destra. Su una finestra larga Impostazioni è una lavagna: ogni gruppo una card in 2 o 3 colonne, una ricerca in cima (trova anche corrispondenze approssimative), Aggiornamenti e la Zona di pericolo in fondo. **Dove si trova l'app** mostra il .exe (AppImage) con **Mostra** e **Sposta…** (Avvia con Windows e le scorciatoie lo seguono). Temi Chiaro, Scuro e AMOLED, dimensione del testo, opzioni della tray e *Avvia con Windows* (Linux: *Avvia quando accedo*), tutti disattivati. Su Linux l'icona della tray richiede il supporto AppIndicator (su GNOME, un'estensione).
+- **Il tuo aspetto:** lo stesso aspetto delle altre app aGolden: le schede come una riga di pulsanti uniti nella riga superiore, Impostazioni a destra. Su una finestra larga Impostazioni è una lavagna: ogni gruppo una card in 2 o 3 colonne, una ricerca in cima (trova anche corrispondenze approssimative), Aggiornamenti e la Zona di pericolo in fondo. **Dove si trova l'app** mostra il .exe (AppImage) con **Mostra** e **Sposta…** (Avvia con Windows e le scorciatoie lo seguono). Temi Chiaro, Scuro e AMOLED, dimensione del testo, movimento (all'inizio disattivato), opzioni della tray e *Avvia con Windows* (Linux: *Avvia quando accedo*), tutti disattivati. Su Linux l'icona della tray richiede il supporto AppIndicator (su GNOME, un'estensione).
 - **Testo grande e finestre strette:** la dimensione del testo è lo zoom reale della finestra; la riga superiore resta una riga (le cose dell'app si accorciano prima, poi Controlla aggiornamenti e Impostazioni diventano icone), e pop-up, messaggi e Impostazioni restano dentro la finestra.
 - **Schermi touch:** scorri a sinistra o a destra per cambiare scheda.
 
@@ -195,7 +197,7 @@ con l'app del keyring del tuo desktop.
 - Le fonti hanno i propri termini di utilizzo; l'app apre le loro normali pagine di ricerca (o la loro API con la tua chiave), nello stesso modo in cui lo faresti tu. Un sito che modifica le proprie pagine potrebbe interrompere quella fonte fino all'aggiornamento dell'app.
 - Le chiavi che aggiungi (le tue chiavi AI, Klipy, GIPHY) rimangono sul tuo dispositivo e vengono inviate solo al rispettivo servizio.
 - Un progetto hobbistico, fornito così com'è, senza garanzie.
-- Hai trovato un bug? [Apri un issue](../../issues/new/choose) (evita di includere dettagli personali). Un problema di sicurezza? Consulta [SECURITY.md](.github/SECURITY.md).
+- Hai trovato un bug? [Apri un issue](../../issues/new/choose) (evita di includere dettagli personali). Un problema di sicurezza? Consulta [SECURITY.md](.github/SECURITY.md). Nell'app: **Impostazioni → Suggerisci un'idea o segnala un bug** (apre questa pagina; l'app non invia nulla).
 
 ## Cosa è cambiato
 

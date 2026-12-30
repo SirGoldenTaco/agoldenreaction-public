@@ -216,5 +216,8 @@
  "Every search: your words go to the sources you switched on": "Cada pesquisa: suas palavras vão para as fontes que você ligou",
  "Showing the GIFs and pictures they answer with": "Mostrando os GIFs e imagens que respondem a isso",
  "Copy for Discord, Save and dragging one out: that one file is downloaded": "Copiar para Discord, Salvar e arrastar para fora: aquele arquivo é baixado",
- "{1} looked at the candidates and put the real matches first": "{1} analisou os candidatos e colocou as correspondências reais primeiro"
+ "{1} looked at the candidates and put the real matches first": "{1} analisou os candidatos e colocou as correspondências reais primeiro",
+ "Not in your folder": "Não está na sua pasta",
+ "Install xclip or wl-clipboard to copy files": "Instale o xclip ou o wl-clipboard para copiar arquivos",
+ "The clipboard didn't take it": "A área de transferência não aceitou"
 }

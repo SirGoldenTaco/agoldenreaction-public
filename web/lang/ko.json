@@ -216,5 +216,8 @@
  "Every search: your words go to the sources you switched on": "모든 검색: 입력하신 단어가 켜 놓은 출처로 전송됩니다",
  "Showing the GIFs and pictures they answer with": "해당하는 GIF 및 그림을 표시합니다",
  "Copy for Discord, Save and dragging one out: that one file is downloaded": "Discord용 복사, 저장 및 드래그로 꺼내기: 해당 파일 하나가 다운로드됩니다",
- "{1} looked at the candidates and put the real matches first": "{1}이(가) 후보를 검토하여 실제 일치하는 항목을 우선 배치했습니다"
+ "{1} looked at the candidates and put the real matches first": "{1}이(가) 후보를 검토하여 실제 일치하는 항목을 우선 배치했습니다",
+ "Not in your folder": "내 폴더에 없습니다",
+ "Install xclip or wl-clipboard to copy files": "파일을 복사하려면 xclip 또는 wl-clipboard를 설치하세요",
+ "The clipboard didn't take it": "클립보드가 받지 않았습니다"
 }

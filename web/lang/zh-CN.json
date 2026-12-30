@@ -216,5 +216,8 @@
  "Every search: your words go to the sources you switched on": "每次搜索：您的关键词会发送到您开启的来源",
  "Showing the GIFs and pictures they answer with": "显示它们返回的 GIF 动图和图片",
  "Copy for Discord, Save and dragging one out: that one file is downloaded": "复制到 Discord、保存和拖拽输出：该文件即已下载",
- "{1} looked at the candidates and put the real matches first": "{1} 查看了候选结果，并将真正的匹配项排在前面"
+ "{1} looked at the candidates and put the real matches first": "{1} 查看了候选结果，并将真正的匹配项排在前面",
+ "Not in your folder": "不在您的文件夹中",
+ "Install xclip or wl-clipboard to copy files": "要复制文件，请安装 xclip 或 wl-clipboard",
+ "The clipboard didn't take it": "剪贴板没有接受"
 }

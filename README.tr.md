@@ -1,5 +1,7 @@
-<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
+<!-- source-sha256: e01f593555efa70216db6aa6373e553fa21e491f1f78362b258aa57b539646df -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenReaction" width="100%"></p>
 
 # aGoldenReaction
 
@@ -55,7 +57,7 @@ Aramak için en az bir kaynağı (**Ayarlar → Kaynaklar**) ve **İnternet**'i 
 - **Güncellemeler:** *Güncellemeleri kontrol et* (üstteki düğme) her adımı içeren bir ekran açar; şu an ne olduğu üstte kalır. *Uygulama açıldığında güncellemeleri kontrol et*, *Güncellemeleri kontrol et'e bastığımda hemen yükle* ve *Güncelleme ekranını kendiliğinden kapat* (Ayarlar → Güncellemeler) isteğe bağlıdır (kapalı). Kesilen, bir program olmayan veya dolu bir diske sığmayan bir güncelleme indirmesi reddedilir ve nedenini söyler.
 - **Yedekleme (isteğe bağlı, kapalı):** Ayarlar'ın yanındaki kayıt simgesi. Uygulamanın ayarlarının bir kopyası (anahtarlarınız yalnızca şifreyle kilitli bir kopyada) seçtiğiniz yerlere gider: **bir klasör** (OneDrive, Google Drive veya Dropbox klasörleri de çalışır), **bir USB anahtar** (takıldığında kopyalanır) veya **WebDAV / Nextcloud** (yalnızca İnternet açıkken), her değişiklikte, günde bir kez veya yalnızca siz bastığınızda. **Şifreyle kilitle** kopyayı şifreler (AES-256-GCM, anahtar şifrenizden scrypt ile); **Karşılaştır** bir kopyanın neyi değiştireceğini gösterir ve **Geri getir** onu geri yükler. Kopyalar `C:\Users\<you>\aGolden\aGoldenReaction\Backups` (Linux `~/aGolden/aGoldenReaction/Backups`) ve seçtiğiniz yerlerde saklanır.
 - **Kayıtlar:** Uygulama, kendi hatalarının kısa bir listesini yalnızca bu bilgisayarda tutar (`Settings\logs\errors.txt`, en fazla 512 KB, bir eski dosya saklanır; Sıfırla onu boşaltır). Hiçbir şey gönderilmez. **Kayıtlarımı dışa aktar** (Ayarlar → Kayıtlar) kişisel ayrıntılar (kullanıcı adınız, bu bilgisayarın adı, ana dizininiz, e-posta ve internet adresleri, anahtarlar) önce çıkarılarak bir kopya kaydeder ve kaydetmeden önce gösterir.
-- **Görünümünüz:** Diğer aGolden uygulamalarıyla aynı görünüm: sekmeler üst satırdaki birleşik düğmelerin tek bir satırı, Ayarlar sağda. Geniş bir pencerede Ayarlar bir tahtadır: her grup 2 veya 3 sütunda bir kart, üstte bir arama (yakın eşleşmeleri de bulur), altta Güncellemeler ve Tehlike bölgesi. **Uygulamanın yeri** .exe'yi (AppImage) **Göster** ve **Taşı…** ile gösterir (Windows ile başlat ve kısayollar onu takip eder). Açık, Koyu ve AMOLED temaları, metin boyutu, tepsisi seçenekleri ve *Windows ile başlat* (Linux: *Giriş yaptığımda başlat*), hepsi kapalı. Linux'ta tepsi simgesi AppIndicator desteğine ihtiyaç duyar (GNOME'da bir eklenti).
+- **Görünümünüz:** Diğer aGolden uygulamalarıyla aynı görünüm: sekmeler üst satırdaki birleşik düğmelerin tek bir satırı, Ayarlar sağda. Geniş bir pencerede Ayarlar bir tahtadır: her grup 2 veya 3 sütunda bir kart, üstte bir arama (yakın eşleşmeleri de bulur), altta Güncellemeler ve Tehlike bölgesi. **Uygulamanın yeri** .exe'yi (AppImage) **Göster** ve **Taşı…** ile gösterir (Windows ile başlat ve kısayollar onu takip eder). Açık, Koyu ve AMOLED temaları, metin boyutu, hareket (başta kapalı), tepsisi seçenekleri ve *Windows ile başlat* (Linux: *Giriş yaptığımda başlat*), hepsi kapalı. Linux'ta tepsi simgesi AppIndicator desteğine ihtiyaç duyar (GNOME'da bir eklenti).
 - **Büyük metin ve dar pencereler:** Metin boyutu pencerenin gerçek yakınlaştırmadır; üst satır tek satırda kalır (uygulamanın kendi şeyleri önce kısalır, ardından Güncellemeleri kontrol et ve Ayarlar simgeler olur) ve açılır pencereler, mesajlar ve Ayarlar pencere içinde kalır.
 - **Dokunmatik ekranlar:** Sekmeler arasında geçiş yapmak için sola veya sağa kaydırın.
 
@@ -190,7 +192,7 @@ anahtar halkası uygulamanızla kaldırmadığınız sürece orada kalır.
 - Kaynakların kendi kullanım koşulları vardır; uygulama, normal arama sayfalarını (veya kendi anahtarınızla API'lerini) sizin yapacağınız şekilde açar. Sayfalarını değiştiren bir site, uygulama güncellenene kadar o kaynağı durdurabilir.
 - Eklediğiniz anahtarlar (yapay zeka anahtarlarınız, Klipy, GIPHY) cihazınızda kalır ve yalnızca kendi hizmetlerine gönderilir.
 - Bir hobi projesidir, olduğu gibi sunulur, garanti verilmez.
-- Bir hata mı buldunuz? [Bir sorun açın](../../issues/new/choose) (kişisel bilgileri içerisine dahil etmeyin). Bir güvenlik sorunu mu var? [SECURITY.md](.github/SECURITY.md) dosyasına bakın.
+- Bir hata mı buldunuz? [Bir sorun açın](../../issues/new/choose) (kişisel bilgileri içerisine dahil etmeyin). Bir güvenlik sorunu mu var? [SECURITY.md](.github/SECURITY.md) dosyasına bakın. Uygulamada: **Ayarlar → Fikir öner veya hata bildir** (bu sayfayı açar; uygulamanın kendisi hiçbir şey göndermez).
 
 ## Neler değişti
 

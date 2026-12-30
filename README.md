@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenReaction" width="100%"></p>
+
 # aGoldenReaction
 
 Find the right reaction GIF or picture fast, keep your favourites, and paste it in Discord. For Windows and Linux.
@@ -54,7 +56,7 @@ To search, switch on at least one source (**Settings → Sources**) and **Intern
 - **Updates:** *Check for updates* (the button at the top) opens a screen with each step; what's happening now stays at the top. *Check for updates when the app opens*, *Install right away when I press Check for updates* and *Close the update screen by itself* (Settings → Updates) are optional (off). An update download that is cut off, isn't a program, or doesn't fit on a full disk is refused and says why.
 - **Backup (optional, off):** the save icon next to Settings. A copy of the app's settings (your keys only in a copy locked with a password) goes to the places you pick: **a folder** (OneDrive, Google Drive or Dropbox folders work too), **a USB key** (copied when it's plugged in) or **WebDAV / Nextcloud** (only while Internet is on), each change, once a day or only when you press. **Lock with a password** encrypts the copy (AES-256-GCM, key from your password with scrypt); **Compare** shows what a copy would change and **Bring back** restores it. Copies are kept in `C:\Users\<you>\aGolden\aGoldenReaction\Backups` (Linux `~/aGolden/aGoldenReaction/Backups`) and the places you picked.
 - **Logs:** the app keeps a short list of its own errors on this computer only (`Settings\logs\errors.txt`, at most 512 KB, one older file kept; Reset empties it). Nothing is sent. **Export my logs** (Settings → Logs) saves a copy with personal details taken out first (your user name, this computer's name, your home folder, e-mail and internet addresses, keys) and shows it before you save it.
-- **Your look:** the same look as the other aGolden apps: the tabs as one row of joined buttons in the top row, Settings on the right. On a wide window Settings is a board: every group a card in 2 or 3 columns, one search on top (it also finds near matches), Updates and the Danger zone across the bottom. **Where the app is** shows the .exe (AppImage) with **Show** and **Move…** (Start with Windows and the shortcuts follow it). Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
+- **Your look:** the same look as the other aGolden apps: the tabs as one row of joined buttons in the top row, Settings on the right. On a wide window Settings is a board: every group a card in 2 or 3 columns, one search on top (it also finds near matches), Updates and the Danger zone across the bottom. **Where the app is** shows the .exe (AppImage) with **Show** and **Move…** (Start with Windows and the shortcuts follow it). Light, Dark and AMOLED themes, text size, motion (off at first), tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
 - **Big text and narrow windows:** text size is the window's real zoom; the top row stays one row (the app's own things shorten first, then Check for updates and Settings become icons), and pop-ups, messages and Settings stay inside the window.
 - **Touch screens:** swipe left or right to change tabs.
 
@@ -197,7 +199,7 @@ it with your desktop's keyring app.
 - The sources have their own terms of use; the app opens their normal search pages (or their API with your own key), the same way you would. A site that changes its pages can stop that source until the app is updated.
 - Keys you add (your AI keys, Klipy, GIPHY) stay on your device and go only to their own service.
 - A hobby project, provided as is, without warranty.
-- Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md).
+- Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md). In the app: **Settings → Suggest or report a bug** (it opens this page; the app itself sends nothing).
 
 ## What changed
 

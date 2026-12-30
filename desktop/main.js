@@ -33,7 +33,7 @@ if (!require("./single").claim(app, "aGoldenReaction")) return;      // one copy
 app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });      // also brings it back from the tray
 
 function createWindow() {
-  win = new BrowserWindow({
+  win = new BrowserWindow({ ...require("./frame").opts(),
     width: 1280, height: 960, minWidth: 380, minHeight: 500, title: APP, autoHideMenuBar: true, backgroundColor: "#14161a",
     icon: path.join(__dirname, "icon.png"),
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true },
@@ -49,15 +49,6 @@ function createWindow() {
 }
 
 ipcMain.handle("app-version", () => app.getVersion());
-
-/* ---- Claude (Settings > AI): the page's request goes out from here; only ever to Anthropic's API */
-ipcMain.handle("http-post", async (_e, url, headers, body) => {
-  if (!/^https:\/\/api\.anthropic\.com\//.test(String(url))) return { ok: false, error: "not-allowed" };
-  try {
-    const r = await fetch(url, { method: "POST", headers: headers || {}, body: String(body || ""), signal: AbortSignal.timeout(180000) });
-    return { ok: true, status: r.status, body: await r.text() };
-  } catch (e) { return { ok: false, error: "network" }; }
-});
 
 /* ---- the page searches GIF and picture sites itself (the app's own page only): those sites don't send the permission
    header a page needs to read their answers, so it is added here. Requests go out as a normal Chrome. */
@@ -78,18 +69,6 @@ app.whenReady().then(() => {
   });
 });
 
-/* ---- saving and copying the picture the page made */
-ipcMain.handle("save-data", async (_e, dataUrl, name) => {
-  try {
-    const m = /^data:([\w/+.-]+);base64,(.+)$/s.exec(String(dataUrl || ""));
-    if (!m) return { ok: false, error: "Bad picture" };
-    const dir = saveDir(); fs.mkdirSync(dir, { recursive: true });
-    const target = freeName(dir, name);
-    fs.writeFileSync(target, Buffer.from(m[2], "base64"));
-    return { ok: true, path: target, name: path.basename(target) };
-  } catch (e) { return { ok: false, error: String(e.message || e) }; }
-});
-ipcMain.handle("copy-image", async (_e, dataUrl) => { try { await clipboard.writeImage(nativeImage.createFromDataURL(String(dataUrl))); return true; } catch { return false; } });
 ipcMain.handle("copy-text", (_e, t) => { try { clipboard.writeText(String(t)); return true; } catch { return false; } });
 
 /* ---- saving results: Downloads\<App>\name (never over an existing file) */
@@ -221,7 +200,7 @@ ipcMain.handle("update-check", async () => {
   const current = app.getVersion(), page = RELEASES;
   // the newest version from where the release page's address points (not counted against GitHub's hourly limit)
   try {
-    const res = await fetch(page, { redirect: "manual", headers: { "User-Agent": APP } });
+    const res = await fetch(page, { redirect: "manual", headers: { "User-Agent": "aGoldenReaction" } });
     if (res.status === 429) return { ok: false, error: "rate-limit", reset: Math.floor(Date.now() / 1000) + (Number(res.headers.get("retry-after")) || 3600), current };
     const loc = res.headers.get("location") || "", v = /\/releases\/tag\/v?([^/?#]+)$/.exec(loc);
     if (!v) return { ok: false, error: res.status === 404 || /\/releases\/?$/.test(loc) ? "http-404" : "http-" + res.status, current };
@@ -235,7 +214,7 @@ ipcMain.handle("update-install", async (e) => {
   if (!target) return { ok: false, error: "not-portable" };
   if (!exeAssetUrl) return { ok: false, error: "no-asset" };
   try {
-    let res = await fetch(exeAssetUrl, { headers: { "User-Agent": APP }, redirect: "manual" });          // the plain download link: no key, not counted
+    let res = await fetch(exeAssetUrl, { headers: { "User-Agent": "aGoldenReaction" }, redirect: "manual" });          // the plain download link: no key, not counted
     if (res.status >= 300 && res.status < 400) res = await fetch(res.headers.get("location"));
     if (!res.ok) return { ok: false, error: "http-" + res.status };
     const total = Number(res.headers.get("content-length")) || 0;

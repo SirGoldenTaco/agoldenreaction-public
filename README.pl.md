@@ -1,5 +1,7 @@
-<!-- source-sha256: 9c31913694225de218add689ac84d3e965d9e733ab0d3486ede455c8d219b908 -->
+<!-- source-sha256: e01f593555efa70216db6aa6373e553fa21e491f1f78362b258aa57b539646df -->
 > Ta strona została przetłumaczona maszynowo i może zawierać błędy. Wersją odniesienia jest strona po angielsku: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenReaction" width="100%"></p>
 
 # aGoldenReaction
 
@@ -55,7 +57,7 @@ Aby wyszukiwać, włącz co najmniej jedno źródło (**Ustawienia → Źródła
 - **Aktualizacje:** *Sprawdzaj aktualizacje* (przycisk u góry) otwiera ekran z każdym krokiem; to, co dzieje się teraz, pozostaje u góry. *Sprawdzaj aktualizacje przy uruchomieniu aplikacji*, *Instaluj od razu, gdy naciśniesz Sprawdzaj aktualizacje* i *Zamknij ekran aktualizacji automatycznie* (Ustawienia → Aktualizacje) są opcjonalne (wyłączone). Pobieranie aktualizacji, które jest przerwane, nie jest programem lub nie mieści się na pełnym dysku, jest odrzucone i mówi dlaczego.
 - **Kopia zapasowa (opcjonalnie, wyłączone):** ikona zapisu obok Ustawień. Kopia ustawień aplikacji (Twoje klucze tylko w kopii zablokowanej hasłem) trafia do miejsc, które wybierzesz: **folder** (działają też foldery OneDrive, Google Drive lub Dropbox), **klucz USB** (kopiowany, gdy jest podłączony) lub **WebDAV / Nextcloud** (tylko gdy Internet jest włączony), przy każdej zmianie, raz dziennie lub tylko gdy naciśniesz. **Zablokuj hasłem** szyfruje kopię (AES-256-GCM, klucz z Twojego hasła przez scrypt); **Porównaj** pokazuje, co zmieni kopia, a **Przywróć** ją przywraca. Kopie są przechowywane w `C:\Users\<you>\aGolden\aGoldenReaction\Backups` (Linux `~/aGolden/aGoldenReaction/Backups`) i w miejscach, które wybrałeś.
 - **Dzienniki:** aplikacja przechowuje krótką listę własnych błędów tylko na tym komputerze (`Settings\logs\errors.txt`, maksymalnie 512 KB, jeden starszy plik zachowywany; Reset czyści go). Nic nie jest wysyłane. **Eksportuj moje dzienniki** (Ustawienia → Dzienniki) zapisuje kopię z wcześniej usuniętymi danymi osobowymi (Twoja nazwa użytkownika, nazwa tego komputera, Twój folder domowy, adresy e-mail i internetowe, klucze) i pokazuje ją przed zapisaniem.
-- **Twój wygląd:** ten sam wygląd co inne aplikacje aGolden: zakładki jako jeden rząd połączonych przycisków w górnym rzędzie, Ustawienia po prawej. W szerokim oknie Ustawienia to tablica: każda grupa to karta w 2 lub 3 kolumnach, jedno wyszukiwanie u góry (znajduje też dopasowania zbliżone), Aktualizacje i Strefa niebezpieczna na dole. **Gdzie jest aplikacja** pokazuje .exe (AppImage) z **Pokaż** i **Przenieś…** (Start z Windows i skróty go podążają). Motywy Jasny, Ciemny i AMOLED, rozmiar tekstu, opcje zasobnika i *Start z Windows* (Linux: *Start, gdy się zaloguję*), wszystko wyłączone. Na Linuxie ikona zasobnika wymaga wsparcia AppIndicator (w GNOME, rozszerzenie).
+- **Twój wygląd:** ten sam wygląd co inne aplikacje aGolden: zakładki jako jeden rząd połączonych przycisków w górnym rzędzie, Ustawienia po prawej. W szerokim oknie Ustawienia to tablica: każda grupa to karta w 2 lub 3 kolumnach, jedno wyszukiwanie u góry (znajduje też dopasowania zbliżone), Aktualizacje i Strefa niebezpieczna na dole. **Gdzie jest aplikacja** pokazuje .exe (AppImage) z **Pokaż** i **Przenieś…** (Start z Windows i skróty go podążają). Motywy Jasny, Ciemny i AMOLED, rozmiar tekstu, ruch (na początku wyłączony), opcje zasobnika i *Start z Windows* (Linux: *Start, gdy się zaloguję*), wszystko wyłączone. Na Linuxie ikona zasobnika wymaga wsparcia AppIndicator (w GNOME, rozszerzenie).
 - **Duży tekst i wąskie okna:** rozmiar tekstu to rzeczywisty zoom okna; górny rząd pozostaje jednym rzędem (własne elementy aplikacji skracają się najpierw, potem Sprawdzaj aktualizacje i Ustawienia stają się ikonami), a okna wyskakujące, komunikaty i Ustawienia pozostają wewnątrz okna.
 - **Ekrany dotykowe:** przesuwaj w lewo lub w prawo, aby zmieniać zakładki.
 
@@ -196,7 +198,7 @@ go za pomocą aplikacji sejfów kluczy pulpitu.
 - Źródła mają własne warunki użytkowania; aplikacja otwiera ich standardowe strony wyszukiwania (lub ich API z Twoim własnym kluczem) w ten sam sposób, w jaki to robisz. Zmiana strony przez serwis może uniemożliwić korzystanie z danego źródła do czasu aktualizacji aplikacji.
 - Klucze, które dodasz (Twoje klucze AI, Klipy, GIPHY), pozostają na Twoim urządzeniu i są wysyłane wyłącznie do ich własnych usług.
 - Projekt hobbystyczny, dostarczany w stanie „jaki jest”, bez gwarancji.
-- Znalazłeś błąd? [Otwórz zgłoszenie](../../issues/new/choose) (nie umieszczaj w nim danych osobowych). Problem bezpieczeństwa? Zobacz [SECURITY.md](.github/SECURITY.md).
+- Znalazłeś błąd? [Otwórz zgłoszenie](../../issues/new/choose) (nie umieszczaj w nim danych osobowych). Problem bezpieczeństwa? Zobacz [SECURITY.md](.github/SECURITY.md). W aplikacji: **Ustawienia → Zaproponuj pomysł lub zgłoś błąd** (otwiera tę stronę; sama aplikacja niczego nie wysyła).
 
 ## Co się zmieniło
 
